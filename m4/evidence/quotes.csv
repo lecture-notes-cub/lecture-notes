@@ -1,0 +1,308 @@
+week,variant,paper,source,exact,normalized,quote
+week-1,react,2609.40127,inspection,True,True,we optimize all projectors jointly across the network with the pretrained weights frozen.
+week-1,react,2609.40127,inspection,True,True,"At − 70 % -70\% compression, LSP brings Llama-2-7B to 10.9 10.9 WikiText-2 perplexity and 42.2 % 42.2\% mean zero-shot accuracy, versus 13.3 13.3 and 36.0 % 36.0\% for the strongest baseline."
+week-1,react,2610.04249,inspection,True,True,"Although the methods eventually reach similar losses and effective ranks, their trajectories differ substantially."
+week-1,react,2610.04249,inspection,True,True,"Although the phase laws rely on balance and alignment assumptions, they identify concrete mechanisms to understand optimizer behavior."
+week-1,react,2610.04507,inspection,True,True,"we repeat the measurement on Qwen2.5-7B ( Qwen Team, 2024 ) over 5,000 5{,}000 AG News examples ( Zhang et al., 2015 ) with 20 % 20\% label noise"
+week-1,react,2610.04507,inspection,True,True,"G G remains positive at every measured rank and in every seed, parity included."
+week-1,react,2610.04204,inspection,True,True,"Muon ( Jordan et al., 2024 ) 16.97 0.83G 47.36G 11.78 2.80G 51.83G ALSO"
+week-1,react,2610.04204,inspection,True,True,Q-Clean (Ours) 16.44 0.38G 46.82G 12.10 1.28G 50.24G
+week-1,react,2610.04204,inspection,True,True,Clean reaches AdamW’s final performance in 64 hours instead of 81
+week-1,react,2609.34264,inspection,True,True,"We design our optimizer on the manifold of fixed-rank matrices, aiming to optimize the product of the low-rank factors directly rather than each factor separately."
+week-1,react,2609.34264,inspection,True,True,Adam 62.9 ± \pm 0.3 82.7 ± \pm 0.4 25.9 ± \pm 0.8 1.00 × 1.00\times RoM (ours) 64.9 ± \pm 0.6 84.2 ± \pm 0.4 29.0 ± \pm 0.8 1.08 × 1.08\times
+week-1,react,2610.02067,inspection,True,True,"Across 18 adapters spanning two backbones and three tasks, it improves both objectives on average."
+week-1,react,2610.02067,inspection,True,True,"Energy-matched controls recover much of the benefit, while stronger functional equalization yields no consistent further gains, limiting claims of an independent spectral-shape advantage."
+week-1,react,2609.38473,inspection,True,True,"All six strategies were run on the same 9,742 papers for which query generation succeeded, so each strategy has 19,484 question instances and every cross-strategy comparison is paired at the query level."
+week-1,react,2609.38473,inspection,True,True,ColBERT retrieves the gold paper within the top 3 for 92.8% of problem queries and 94.8% of method queries — roughly double the best single-vector pipeline (Rephrased & Reranked: 47.5% and 52.8%).
+week-1,react-explore,2609.40127,inspection,True,True,"One of the two LSP variants has the lowest perplexity in all 12 model–ratio settings, and the margin grows with the ratio."
+week-1,react-explore,2609.40127,inspection,True,True,All baselines run from their official code with the same calibration data and precision as LSP; SVD baselines are evaluated in factorized form
+week-1,react-explore,2610.04249,inspection,True,True,"Under explicit balance and alignment assumptions, we derive birth, saturation, and decay laws"
+week-1,react-explore,2610.04249,inspection,True,True,"The stable and effective rank curves therefore mainly differ during the transient phase, while their later agreement reflects the unique full observation target rather than identical optimization dynamics."
+week-1,react-explore,2610.04204,inspection,True,True,"AdamW ( Kingma and Ba, 2014 ) 19.63 1.40G 47.93G 12.12 5.11G 54.13G SOAP ( Vyas et al., 2024 ) 15.12 7.64G 54.25G 11.52 13.62G 79.02G Muon ( Jordan et al., 2024 ) 16.97 0.83G 47.36G 11.78 2.80G 51.83G ALSO ( Romashov et al., 2026 ) 15.36 1.30G 47.88G 12.19 4.71G 53.82G Clean (Ours) 15.87 1.25G 47.68G 11.65 4.48G 53.44G Q-Clean (Ours) 16.44 0.38G 46.82G 12.10 1.28G 50.24G"
+week-1,react-explore,2610.04204,inspection,True,True,Clean reaches AdamW’s final validation loss in 64 64 of the 81 81 hours of AdamW requirements
+week-1,react-explore,2609.34264,inspection,True,True,"At all three model sizes, RoM achieves the lowest final validation loss consistently"
+week-1,react-explore,2609.34264,inspection,True,True,"RoM obtains the highest mean accuracy on both downstream benchmarks for the Llama models, although the differences are small relative to variation across seeds."
+week-1,react-explore,2609.34264,inspection,True,True,"RoM shows a clearer advantage over Adam in RL finetuning, while requiring only 1.08 × 1.08\times the per-step training time"
+week-1,react-explore,2610.04507,inspection,True,True,"We quantify this relation under label noise on four vision backbones and a 7 7 B language model with a module-matched rank sweep (MMRS), which extends past full rank and compares every rank with dense fine-tuning of the same modules, paired by seed."
+week-1,react-explore,2610.04507,inspection,True,True,"Across four vision backbones and a 7 7 B language model, no measured post-peak rank that still saves parameters reaches dense"
+week-1,react-explore,2609.37590,inspection,True,True,We recast context compression as a causal decision preservation problem over discrete interaction units and introduce FOCUS
+week-1,react-explore,2609.37590,inspection,True,True,cutting peak context by up to 48% and dependency by 73% while improving task success by up to 8.9 percentage points over uncompressed execution.
+week-1,react-explore,2609.35297,abstract,False,False,"Muon’s compute and communication are paid once per $P$ steps, and the optimizer state is half of AdamW’s."
+week-1,react-explore,2609.35297,abstract,True,True,"On 124M and 355M models trained on FineWeb, LionMuon with $P=2$ and $P=5$ reaches a lower loss than Muon, AdamW, Lion and Signum at the same number of tokens."
+week-1,debate,2610.04249,inspection,True,True,"Under explicit balance and alignment assumptions, we derive birth, saturation, and decay laws for Euclidean GD, coordinate-wise updates of SignGD and an instantaneous Adam approximation, spectral updates of Muon and cumulative Shampoo, and a block curvature model of K-FAC."
+week-1,debate,2610.04249,inspection,True,True,All methods reach comparable final loss and final spectra of W W despite substantially different transient dynamics shown by the stable rank and effective rank throughout training.
+week-1,debate,2609.40127,inspection,True,True,All projectors are optimized jointly against a global objective—the KL divergence to the dense model’s output distribution or the model’s original training loss—while the pretrained weights remain frozen.
+week-1,debate,2609.40127,inspection,True,True,"At − 70 % -70\% compression, LSP brings Llama-2-7B to 10.9 10.9 WikiText-2 perplexity and 42.2 % 42.2\% mean zero-shot accuracy, versus 13.3 13.3 and 36.0 % 36.0\% for the strongest baseline."
+week-1,debate,2610.04507,inspection,True,True,"We quantify this relation under label noise on four vision backbones and a 7 7 B language model with a module-matched rank sweep (MMRS), which extends past full rank and compares every rank with dense fine-tuning of the same modules, paired by seed."
+week-1,debate,2610.04507,inspection,True,True,"Every sampled rank, parity included, remains behind dense in all three seeds, while the valley reference reads Rec > 1 \mathrm{Rec}>1 at every sampled rank from r = 448 r{=}448 on."
+week-1,debate,2609.34264,inspection,True,True,"Our optimizer applies row and column normalization in a conditioning frame defined by the left singular vectors of the tangent momentum, projects the resulting direction back onto the tangent space, and retracts to the fixed-rank manifold."
+week-1,debate,2609.34264,inspection,True,True,"RoM obtains the highest mean accuracy on both downstream benchmarks for the Llama models, although the differences are small relative to variation across seeds."
+week-1,debate,2610.04204,inspection,True,True,"Methods LLaMA-350M LLaMA-1.3B Perplexity Opt. Mem. Peak Mem. Perplexity Opt. Mem. Peak Mem. AdamW ( Kingma and Ba, 2014 ) 19.63 1.40G 47.93G 12.12 5.11G 54.13G SOAP ( Vyas et al., 2024 ) 15.12 7.64G 54.25G 11.52 13.62G 79.02G Muon ( Jordan et al., 2024 ) 16.97 0.83G 47.36G 11.78 2.80G 51.83G ALSO ( Romashov et al., 2026 ) 15.36 1.30G 47.88G 12.19 4.71G 53.82G Clean (Ours) 15.87 1.25G 47.68G 11.65 4.48G 53.44G Q-Clean (Ours) 16.44 0.38G 46.82G 12.10 1.28G 50.24G"
+week-1,debate,2610.04204,inspection,True,True,"Peak memory in Table 3 is measured on a single GPU at this micro-batch size, without activation checkpointing."
+week-1,debate,2609.36692,inspection,True,True,"Within each setting, all optimizers use matched model initialization, data order, training budget and evaluation protocol."
+week-1,debate,2609.36692,inspection,True,True,LLaMA-1.3B C4 2.9385 2.9037 2.8963 2.8571 2.8662
+week-1,debate,2609.36692,inspection,True,True,LLaMA-1.3B C4 AdamW 25.1 22121.0 23.70 42.34 Muon 1010.1 23124.2 22.67 37.84 MANO 87.1 22210.3 23.61 37.84 NormPre-G 1054.2 ↑ \uparrow 4.37% 23141.8 ↑ \uparrow 0.08% 22.66 ↓ \downarrow 0.04% 37.83 NormPre-L 333.3 ↓ \downarrow 67.00% 22399.7 ↓ \downarrow 3.13% 23.41 ↑ \uparrow 3.26% 37.84
+week-1,debate,2610.02202,inspection,True,True,"We introduce a retrieval task with author-provided judgments: given an initial research question, retrieve these papers from only the literature available when the project began."
+week-1,debate,2610.02202,inspection,True,True,Agentic search does no better than embedding retrieval (0.42 vs. 0.48 Recall@20) despite calling that same retriever as a tool.
+week-1,debate,2610.02202,inspection,True,True,Stronger rerankers benefit more from better candidate coverage.
+week-2,react,2610.11730,inspection,True,True,"For the 500 500 M model and a 4 % 4\% distortion budget, it supports 1.89 × 1.89\times compression, compared with 1.14 × 1.14\times after standard weight decay."
+week-2,react,2610.11730,inspection,True,True,"The factorized models outperform their dense counterparts only at large batch sizes, so we measure forward-pass latency with a batch size of 256 256 on a single GPU."
+week-2,react,2610.06116,inspection,True,True,"In most experiments, the reduction is 0.02–0.04, comparable to or greater than Muon’s gain over Adam."
+week-2,react,2610.06116,inspection,True,True,"Across these MoE experiments, ORCA reduces final validation loss by 0.020 0.020 – 0.025 0.025 relative to Muon."
+week-2,react,2610.07497,inspection,True,True,"Among settings where it outperforms Muon , BB-Adaptive reaches Muon ’s final loss using 7.99 % 7.99\% fewer tokens on average, with a median saving of 8.01 % 8.01\% (Table 2 )."
+week-2,react,2610.07497,inspection,True,True,"At 70M–410M, measured per-step runtimes are 1.36 1.36 – 1.50 × 1.50\times Muon ’s for BB-Adaptive , compared with 1.19 1.19 – 1.27 × 1.27\times for the measured static configurations (Appendix G )."
+week-2,react,2610.06621,inspection,True,True,"We use a two-by-two design: freeze A A or B B , each on the top or bottom band, while retaining the same pretrained model, data, adapted modules and training budget."
+week-2,react,2610.06621,inspection,True,True,"At rank 2, the frozen-factor contrast exceeds the contrast between spectral extremes. The A-frozen advantage survives count and module controls and, on two pairs, a random input basis. It weakens with rank and varies by task and model."
+week-2,react,2610.12444,inspection,True,True,"We pretrain GPT-style models at 162M, 405M, 1.4B, and 2.7B parameters and Llama-style models at 130M, 350M, and 1.1B with three paired seeds. Table 4 reports absolute 32-bit AdamW validation loss and paired 4-bit gaps. Both methods reduce TorchAO’s mean gap at every model size."
+week-2,react,2610.12444,inspection,True,True,"For each model size, the selected learning rate and the remaining training hyperparameters are shared across optimizer configurations."
+week-2,react,2610.14393,inspection,True,True,"LangPoli is the only method that performs consistently well on both tasks of SciCurateBench, reaching 83.16% F1 on paper classification (vs. 58.22% for its base LLM) and 69.43% F1 on structured information retrieval (vs. 59.13% for the strongest baseline)."
+week-2,react,2610.14393,inspection,True,True,"Second, the current benchmark focuses on life science research, and extending it to additional scientific domains remains an important direction."
+week-2,react,2610.10590,inspection,True,True,"A Python harness exposes batch archival and explicit recovery without task-specific model training, while protecting user instructions and assistant messages from these operations."
+week-2,react,2610.10590,inspection,True,True,"The method made more requests and took 17% longer. A contrasting application-development pair produced no context or cost saving, and an earlier continuation exhibited lower manually assessed quality despite reduced context."
+week-2,react-explore,2610.11730,inspection,True,True,"Across LLaMA models with 124 124 M to 500 500 M parameters, spectral weight decay lowers effective rank and improves SVD-LLM compression at matched validation loss."
+week-2,react-explore,2610.11730,inspection,True,True,"For the 500 500 M model and a 4 % 4\% distortion budget, it supports 1.89 × 1.89\times compression, compared with 1.14 × 1.14\times after standard weight decay."
+week-2,react-explore,2610.10965,inspection,True,True,"Orthogonalizing everything except the few largest singular values of each matrix nearly matches Muon while touching only a small fraction of the momentum, whereas orthogonalizing only the top falls well short even though it holds almost all of it."
+week-2,react-explore,2610.10965,inspection,True,True,"Note that structure and performance don’t move together: AdamW collapses rank and still performs well, the bottom targeted variants keep Muon’s rank without matching its loss, and full-spectrum updates keep the spectrum flat for free."
+week-2,react-explore,2610.06116,inspection,True,True,"During an initial phase, ORCA applies a soft orthogonality penalty"
+week-2,react-explore,2610.06116,inspection,True,True,"Compared with Muon, ORCA reduces the final loss by 0.0194 0.0194 at 350M and 0.0244 0.0244 at 1.3B, with consistent gains at both scales."
+week-2,react-explore,2610.06621,inspection,True,True,"We use a two-by-two design: freeze A A or B B , each on the top or bottom band, while retaining the same pretrained model, data, adapted modules and training budget. Learning rates are selected separately for every configuration."
+week-2,react-explore,2610.06621,inspection,True,True,"At rank 2, the factor contrast exceeds the band contrast on all four complete comparisons."
+week-2,react-explore,2610.08049,inspection,True,True,"In this paper, we proposed a Riemannian metric that is specifically tailored to LoRA to close the gap to full fine-tuning at the weight level."
+week-2,react-explore,2610.08049,inspection,True,True,Method BoolQ PIQA SIQA HellaS WinoG ARC-e ARC-c OBQA Ave. AdamW 73.33 83.41 79.38 92.36 83.74 85.77 72.87 82.60 81.68 w/ 4 74.31 84.17 77.99 93.12 83.43 86.28 74.23 82.20 81.97 w/ 5 (Ours) 73.55 83.62 79.02 92.95 85.48 86.41 74.32 83.40 82.34
+week-2,react-explore,2610.06647,inspection,True,True,"Over the complete runs, average memory decreases from 9.18 to 7.18 GiB at 1.5B and from 31.82 to 17.29 GiB at 7B, reductions of 21.8% and 45.7%, respectively."
+week-2,react-explore,2610.06647,inspection,True,True,"End-to-end update rates are similar where both methods complete training: 55.44 versus 54.28 updates/h at 1.5B and 25.73 versus 25.28 updates/h at 7B for LoGRA and Dense, respectively."
+week-2,react-explore,2610.10590,inspection,True,True,"A Python harness exposes batch archival and explicit recovery without task-specific model training, while protecting user instructions and assistant messages from these operations."
+week-2,react-explore,2610.10590,inspection,True,True,"Cumulative input decreases by 50%, and input plus completion tokens decrease by 50%."
+week-2,react-explore,2610.10590,inspection,True,True,The method generates more than twice as many completion tokens and takes 17% longer. These are resource savings without a speed advantage in this case.
+week-2,debate,2610.11730,abstract,True,True,spectral weight decay lowers effective rank and improves SVD-LLM compression at matched validation loss.
+week-2,debate,2610.11730,inspection,True,True,Regularization coefficients are calibrated in separate tuning runs using final clean-validation accuracy
+week-2,debate,2610.06116,abstract,True,True,"applies strong but temporary soft orthogonality regularization early in training, then removes it."
+week-2,debate,2610.06116,inspection,False,False,"Compared with Muon, ORCA reduces the final loss by 0.0194 at 350M and 0.0244 at 1.3B"
+week-2,debate,2610.10965,inspection,True,True,"It isolates the relevant singular subspaces with projections computed by Newton-Schulz iteration on a shifted Gram matrix, so no SVD is needed."
+week-2,debate,2610.10965,inspection,True,True,the bottom targeted variants keep Muon’s rank without matching its loss
+week-2,debate,2610.06621,inspection,False,False,"We use a two-by-two design: freeze A or B, each on the top or bottom band, while retaining the same pretrained model, data, adapted modules and training budget."
+week-2,debate,2610.06621,inspection,True,True,"The factor contrast decreases along the complete OpenBookQA rank sweep, becoming comparable to the band contrast at rank 16."
+week-2,debate,2610.09122,inspection,True,True,"We study six representative methods, including LoRA, DoRA, PiSSA, MiLoRA, OFT, and HRA, across language-model adaptation and diffusion personalization."
+week-2,debate,2610.09122,inspection,True,True,"Restoring pretrained singular values largely preserves task performance, while restoring dominant components consistently yields the largest mean reduction in forgetting"
+week-2,debate,2610.06647,inspection,True,True,average memory decreases from 9.18 to 7.18 GiB at 1.5B and from 31.82 to 17.29 GiB at 7B
+week-2,debate,2610.06647,inspection,True,True,"End-to-end update rates are similar where both methods complete training: 55.44 versus 54.28 updates/h at 1.5B and 25.73 versus 25.28 updates/h at 7B for LoGRA and Dense, respectively."
+week-2,debate,2610.10590,abstract,True,True,A Python harness exposes batch archival and explicit recovery without task-specific model training
+week-2,debate,2610.10590,abstract,True,True,"A contrasting application-development pair produced no context or cost saving, and an earlier continuation exhibited lower manually assessed quality despite reduced context."
+week-3,react,2610.23571,inspection,True,True,"On the unpruned models, Muon achieves lower perplexity ( 10.92 10.92 versus 12.84 12.84 for BMuon), but its performance degrades rapidly under pruning."
+week-3,react,2610.23571,inspection,True,True,"BMuon preserves its unpruned performance up to 80 % 80\% pruning, reaching 12.86 12.86 with activation ranking and 12.85 12.85 with μ \mu ranking."
+week-3,react,2610.17429,inspection,True,True,"Monarch–Muon, 2 blocks 3.06 224M 224M Monarch–AdamW, 4 blocks 3.16 164M 164M"
+week-3,react,2610.17429,inspection,True,True,Dense Muon 6.26 0.72 14.35 1.98 20.51 3.29 39.71 7.58 68.87 14.60 Monarch–Muon 6.38 0.53 14.07 1.16 18.94 1.79 33.15 3.75 52.94 6.77
+week-3,react,2610.17429,inspection,True,True,Dense Muon 146.5 (26.2) 428.2 (88.9) 650.4 (156.7) 1473.0 (505.2) 2986.9 (1288.3) Monarch–Muon 165.8 (8.0) 399.8 (29.2) 535.7 (50.5) 997.9 (140.5) 1638.6 (304.4)
+week-3,react,2610.22794,inspection,True,True,"when training the 130M model at an aggressively low rank of just 16, Ori achieves a validation perplexity of 43.61, substantially outperforming GaLore (60.29) and OSD (54.05)."
+week-3,react,2610.22794,inspection,True,True,"at rank 32, Ori requires only 0.2487 GB, which is 12.1% less than OSD (0.2832 GB) and 26.5% less than GaLore (0.3385 GB)."
+week-3,react,2610.23343,inspection,True,True,Trace-norm regularization then selects a low-rank representative among all matrices that induce the same observed output.
+week-3,react,2610.23343,inspection,True,True,By the standard equivalence between nuclear-norm regularization and balanced weight decay
+week-3,react,2610.23343,inspection,True,True,"This is a first-order exclusion theorem, not a no-spurious-local-minima theorem; Proposition 4.9 gives an explicit limitation."
+week-3,react,2610.17730,inspection,True,True,"On GLUE ( Tab. 6 ), DT-LoRA achieves the highest average score of 88.7, outperforming LoRA under the same parameter budget by 1.1 points"
+week-3,react,2610.17730,inspection,True,True,"With τ = 5 \tau=5 , it requires 0.89 0.89 s per iteration, only 70 70 ms more than LoRA"
+week-3,react,2610.20112,inspection,True,True,Muon with a fixed number of Newton-Schulz iterations and positive stabilization leads to Frobenius max-margin selection on linear classification problems.
+week-3,react,2610.20112,inspection,True,True,"Our results focus on full-batch linear classification, leaving stochastic optimization and nonlinear neural networks beyond the present analysis."
+week-3,react,2610.22438,inspection,True,True,the updates have a few strong directions and a long tail that holds most of the energy.
+week-3,react,2610.22438,inspection,True,True,report any rank measure of a weight update next to its value on a random matrix of the same shape
+week-3,react-explore,2610.23571,inspection,False,False,"On the unpruned models, Muon achieves lower perplexity ( 10.92 10.92 versus 12.84 12.84 for BMuon), but its performance degrades rapidly under pruning. In contrast, BMuon preserves its unpruned performance up to 80 % 80\\% pruning, reaching 12.86 12.86 with activation ranking and 12.85 12.85 with μ \\mu ranking."
+week-3,react-explore,2610.17429,inspection,True,True,Monarch–Muon achieves lower final validation loss than Monarch–AdamW in all four structured comparisons (Table 1 ).
+week-3,react-explore,2610.17429,inspection,True,True,"At 6.89B, Monarch–Muon reduces the full-step time by 45% and peak memory by 23% relative to dense Muon."
+week-3,react-explore,2610.19844,inspection,True,True,PMRC consistently achieves the lowest training and validation losses among memory-efficient methods.
+week-3,react-explore,2610.19844,inspection,True,True,PMRC also requires less optimizer-state memory than AdamW while achieving lower losses at every scale.
+week-3,react-explore,2610.23343,inspection,False,False,we prove that the trace-norm-regularized problem has a global minimizer whose rank is controlled by d Φ d_{\\Phi}
+week-3,react-explore,2610.23343,inspection,True,True,"This is a first-order exclusion theorem, not a no-spurious-local-minima theorem; Proposition 4.9 gives an explicit limitation."
+week-3,react-explore,2610.19700,inspection,True,True,"Without retraining, we evaluate rank- k k approximations formed by retaining the top k k singular components. As shown in Figure 1 , we find that k = 3 k=3 yields the best downstream performance, whereas retaining additional components degrades it."
+week-3,react-explore,2610.19700,inspection,True,True,"Under the same total-rank budget, ReGRA consistently achieves stronger overall performance across the evaluated benchmarks and even reaches the performance of the double-rank model."
+week-3,react-explore,2610.16161,abstract,True,True,We show that projecting model weights onto the top Fisher eigenvectors decouples general task performance from noisy sample memorization
+week-3,react-explore,2610.20857,inspection,True,True,The central design separates inexpensive assessment of a broad candidate pool from a bounded examination of document evidence.
+week-3,react-explore,2610.20857,inspection,True,True,The 30 query cases include overlapping targets and a manually assembled distribution; the first ten items in each tier are not a random sample of all scientific literature.
+week-3,debate,2610.23343,abstract,True,True,Trace-norm regularization then forces the optimizer to pick a low-rank matrix among all matrices that produce the same observed output.
+week-3,debate,2610.23343,inspection,True,True,The current figures show single optimization trajectories without error bars.
+week-3,debate,2610.17730,inspection,True,True,"Across ten representative LoRA variants, we show that this tangent-space residual exhibits strong spectral concentration"
+week-3,debate,2610.17730,inspection,True,True,"Under matched trainable parameter budgets, DT-LoRA consistently outperforms LoRA and its variants."
+week-3,debate,2610.22794,inspection,True,True,We report validation perplexity after a fixed token budget
+week-3,debate,2610.22794,inspection,True,True,"at rank 32, Ori requires only 0.2487 GB, which is 12.1% less than OSD (0.2832 GB) and 26.5% less than GaLore (0.3385 GB)."
+week-3,debate,2610.19844,abstract,True,True,"we adopt a residual correction framework, which maintains the optimizer states in the subspace and adds the orthogonal residual gradient to the parameter update."
+week-3,debate,2610.19844,inspection,True,True,Table 6: Peak allocated GPU memory (GiB) during 1.3 1.3 B pretraining. Model AdamW Muon GaLore GoLore Fira GUM PMRC 1.3B 57.77 57.77 55.52 55.52 54.00 54.00 54.00 54.00 54.00 54.00 53.85 53.85 53.44
+week-3,debate,2610.17429,inspection,True,True,Holding the Monarch factorization fixed isolates the effect of the optimizer.
+week-3,debate,2610.17429,inspection,True,True,"At 6.89B, Monarch–Muon reduces the full-step time by 45% and peak memory by 23% relative to dense Muon."
+week-3,debate,2610.22438,abstract,True,True,"Measures that count directions put our fine-tuning updates only a little below noise; stable rank, computed from the same singular values, puts them far below."
+week-3,debate,2610.22438,abstract,True,True,Both are right: an update has a few strong directions on top of a long tail.
+week-3,debate,2610.20857,inspection,True,True,The central design separates inexpensive assessment of a broad candidate pool from a bounded examination of document evidence.
+week-3,debate,2610.20857,inspection,True,True,"The small, overlapping target set and historical protocol do not support a broad or statistically established superiority claim."
+week-4,react,2610.31897,inspection,True,True,jointly learns the model weights and their low-rank and structured sparse components during training
+week-4,react,2610.31897,inspection,True,True,"L L -only S-SALAAD maintains low perplexity over the same budget range, providing a better trade-off between model quality and elastic compressibility than these direct regularization baselines."
+week-4,react,2610.32878,inspection,True,True,"Table 2 details the results for all approaches under uniform compression rates (0.9, 0.7) and calibration sample count"
+week-4,react,2610.32878,inspection,True,True,"Averaged over ratios and models, it reduces perplexity by 17% for KFAC-SVD and 34% for SVD-LLM , while increasing zero-shot accuracy by +7.2 and +9.1 p.p."
+week-4,react,2610.30280,inspection,True,True,compare update directions under line search to remove the effect of learning-rate tuning.
+week-4,react,2610.30280,inspection,True,True,"Finite Newton--Schulz softens the update exactly there and can then converge faster than exact polar, so it is not merely an approximation of the polar factor."
+week-4,react,2610.32142,inspection,True,True,"Under matched rank and training time for both initializations, this reduces the initialization-noise energy by an additional factor of 1 / n"
+week-4,react,2610.32142,inspection,True,True,"reduces best-ratio drift, prevents the high-ratio collapse observed with standard Init[A]"
+week-4,react,2610.34566,inspection,True,True,"cuts the training state per weight from 97 bits to 3–9, up to 19 ×"
+week-4,react,2610.34566,inspection,True,True,The tasks are a synthetic MLP benchmark and language models with at most 19M parameters (70M with the wikitext-103 embeddings) and six layers on one GPU
+week-4,react,2610.34566,inspection,True,True,"Per-layer weight scales, per-batch activation scales, and the FP embeddings, LayerNorms, and head of the transformers are excluded from the per-weight count"
+week-4,react,2610.33846,inspection,True,True,"For the larger, deeper convolutional and residual networks, this deterioration is essentially absent: their best observed test performance is attained with zero memorization error"
+week-4,react,2610.33846,inspection,True,True,"Our analysis does not, however, establish that the networks learn this same geometry"
+week-4,react,2610.29812,inspection,True,True,"We hold the backbone model, prompt format, and output schema fixed and vary only the harness"
+week-4,react,2610.29812,inspection,True,True,The agentic harness raises gold recall to 19–20% and attains the highest accuracy (62.0 for both backbones)
+week-4,react,2610.29812,inspection,True,True,none of the accuracy differences between realistic harnesses is significant.
+week-4,react-explore,2610.31897,inspection,True,True,"L L -only S-SALAAD maintains low perplexity over the same budget range, providing a better trade-off between model quality and elastic compressibility than these direct regularization baselines."
+week-4,react-explore,2610.31897,inspection,True,True,These measurements characterize prefill computation and do not include autoregressive decoding or complete request latency.
+week-4,react-explore,2610.32142,inspection,True,True,"Empirically, Init[ A 2 \text{A}^{2} ] substantially widens the stable LR region across initialization scales, adapter ranks, and LoRA update multipliers."
+week-4,react-explore,2610.32142,inspection,True,True,"The LLM experiments cover both encoder-only models (RoBERTa-base on GLUE) and decoder-only models (Llama arithmetic and commonsense benchmarks, with additional backbones in the appendix)."
+week-4,react-explore,2610.30280,inspection,True,True,"Finally, the few Newton--Schulz iterations used in Muon treat these tiny singular values as gradient descent does, so fewer iterations can converge faster than exact orthogonalization; in a transformer trained with Muon , about a quarter of the singular values of the attention matrices fall in this regime."
+week-4,react-explore,2610.30280,inspection,True,True,"We trained a decoder-only transformer with Muon and saved, at 25%, 50%, 75%, and 100% of training, the weights, the momentum matrices M M , and the raw minibatch gradients G G of all 50 matrices trained by Muon ."
+week-4,react-explore,2610.32878,inspection,True,True,"Table 2 details the results for all approaches under uniform compression rates (0.9, 0.7) and calibration sample count, with an additional line for our search-enhanced variant."
+week-4,react-explore,2610.32878,inspection,True,True,"Averaged over ratios and models, it reduces perplexity by 17% for KFAC-SVD and 34% for SVD-LLM , while increasing zero-shot accuracy by +7.2 and +9.1 p.p. , respectively."
+week-4,react-explore,2610.33846,inspection,True,True,"Figure 1 shows that the larger and deeper networks attain their best observed test performance only after their memorization error reaches zero, while fixed-feature and shallower models exhibit late-time test-error deterioration."
+week-4,react-explore,2610.33846,inspection,True,True,"Our analysis does not, however, establish that the networks learn this same geometry, nor does it explain how feature learning, architecture, and optimization produce the empirically observed behavior."
+week-4,react-explore,2610.26836,inspection,True,True,"The simulation, the tools, and the step budget are the same in all of them."
+week-4,react-explore,2610.26836,inspection,True,True,"Under TOC, GPT-5.2 and GPT-5.1 skip the report in more than half of their trajectories: no part of it reaches them."
+week-4,react-explore,2610.30676,inspection,True,True,We study post-hoc spectral smoothing and spiking interventions on the up_proj and down_proj matrices.
+week-4,react-explore,2610.30676,inspection,True,True,"The induced changes suggest structured rather than purely random sensitivity: large positive perturbations more reliably suppress language and deductive responses, moderate negative perturbations can sometimes improve factual or task-local performance on the evaluated grids, and sensitivity varies strongly by model family, benchmark module, and underlying layerwise spectral inequality."
+week-4,debate,2610.31897,inspection,True,True,"S-SALAAD jointly learns model weights and their low-rank and structured sparse components under the task loss, adapting the representation to structural constraints during pretraining."
+week-4,debate,2610.31897,inspection,True,True,Applying SliceGPT and SVD-LLM to L L -only checkpoints pretrained with S-SALAAD yields lower perplexity at the same inference cost than applying them to vanilla-pretrained checkpoints.
+week-4,debate,2610.32878,inspection,True,True,"Table 2 details the results for all approaches under uniform compression rates (0.9, 0.7) and calibration sample count, with an additional line for our search-enhanced variant."
+week-4,debate,2610.32878,inspection,True,True,"Averaged over ratios and models, it reduces perplexity by 17% for KFAC-SVD and 34% for SVD-LLM , while increasing zero-shot accuracy by +7.2 and +9.1 p.p. , respectively."
+week-4,debate,2610.32142,inspection,True,True,"Under matched rank and training time for both initializations, this reduces the initialization-noise energy by an additional factor of 1 / n 1/n , stabilizing asymmetric LoRA training while preserving zero initial adapter output."
+week-4,debate,2610.32142,inspection,True,True,we do not claim uniform gains over carefully tuned base initializers.
+week-4,debate,2610.28072,inspection,True,True,"Our learned scheduler wins on 44 % 44\% , 45 % 45\% , and 38 % 38\% of draws against tuned cosine, WSD, and constant, with median relative differences of − 0.28 % -0.28\% , − 0.24 % -0.24\% , and − 0.90 % -0.90\% ."
+week-4,debate,2610.28072,inspection,True,True,"The tuned baselines reach slightly lower test loss, with median relative differences of 1.13 % 1.13\% – 2.43 % 2.43\% on Qwen3-32B and 2.59 % 2.59\% – 3.02 % 3.02\% on Qwen3.8-27B"
+week-4,debate,2610.30280,inspection,True,True,"Momentum and stochasticity are left out on purpose, so that the effect of the update direction can be isolated."
+week-4,debate,2610.30280,inspection,True,True,"Finite Newton--Schulz softens the update exactly there and can then converge faster than exact polar, so it is not merely an approximation of the polar factor."
+week-4,debate,2610.33846,inspection,True,True,"Figure 1 shows that the larger and deeper networks attain their best observed test performance only after their memorization error reaches zero, while fixed-feature and shallower models exhibit late-time test-error deterioration."
+week-4,debate,2610.33846,inspection,True,True,"Our analysis does not, however, establish that the networks learn this same geometry, nor does it explain how feature learning, architecture, and optimization produce the empirically observed behavior."
+week-4,debate,2610.29812,inspection,True,True,"We hold the backbone model, prompt format, and output schema fixed and vary only the harness : closed-book, single-shot retrieval, a ReAct-style multi-query agent, and an oracle that receives the gold abstracts."
+week-4,debate,2610.29812,inspection,True,True,"In paired comparisons, however, the improvement is not statistically significant at N = 100 N{=}100"
+week-4,debate,2610.29812,inspection,True,True,"a cross-family LLM judge rates only 3 of 327 existing citations as relevant to the claim, versus 67% for citations produced by the search agent."
+week-5,react,2610.35112,inspection,True,True,Compression is therefore a signature of grokking rather than its cause.
+week-5,react,2610.35112,inspection,False,False,a nuclear-norm penalty λ ​ ‖ W 1 ‖ ∗ \\lambda\\|W_{1}\\|_{*} with λ = 10 − 7 \\lambda=10^{-7} from step 0 compresses W 1 W_{1} well before grokking
+week-5,react,2611.00236,inspection,True,True,"ProLand forms a momentum input in the space of realizable first-order changes in B ​ A BA , computes its polar factor, and projects the result back into that space."
+week-5,react,2611.00236,inspection,True,True,"ProLand has the highest mean score in all seven reported model–rank settings (Tables 2 , 3 , and 4 ), with margins of 0.46 to 1.10 percentage points over the strongest baseline in each setting."
+week-5,react,2610.37934,inspection,True,True,"We show that even with 66% less trainable parameters , BPT achieves validation loss close to full-parameter training."
+week-5,react,2610.37934,inspection,True,True,Right: Peak GPU memory for Qwen-2.5-1.5B. BPT saves 5.8 GB to train a 1.5B model.
+week-5,react,2610.35130,inspection,True,True,TUON achieves the lowest loss on three of the four settings and consistently outperforms Muon and TEON.
+week-5,react,2610.35130,inspection,False,False,"Relative to vector-aware AdamW, TUON is slower by 6.1 % 6.1\\% , 8.3 % 8.3\\% , 3.5 % 3.5\\% , and 12.5 % 12.5\\% on the four models per iteration, respectively."
+week-5,react,2610.39412,inspection,True,True,"Dobb reaches a validation loss of 2.476 against 2.511 for Dion (Table 4 ), and under FSDP on 32 H100 GPUs, its amortized optimizer call takes 9.2 ms against 124.1 ms"
+week-5,react,2610.39412,inspection,True,True,The count excludes forward-backward communication and Dobb’s separately counted data-parallel synchronization of activation second moments (Section 5 ).
+week-5,react,2611.01362,inspection,True,True,Shared-name targets remain 25.7 points behind matched unique-name targets under title-based BM25 and 6.9 points behind under title-plus-abstract E5.
+week-5,react,2611.01362,inspection,True,True,"Within complete same-name candidate sets, contextual ranking reaches 70.6% with BM25, 89.2% with a language model, and 93.6% with E5 over titles and abstracts."
+week-5,react,2610.34816,inspection,True,True,"The default decision-model setup fails on many long candidate sets, so scoring only the requests it completes gives a misleading ranking."
+week-5,react,2610.34816,inspection,True,True,"Across workloads, which model ranks better changes, and a tuned reranker remains faster and uses far less GPU memory."
+week-5,react-explore,2610.35112,inspection,True,True,"Compressing the MLP’s first layer with a nuclear-norm penalty before the onset also delays grokking, and comparing with the unfactorized network instead of the factorized control would wrongly suggest that low rank speeds grokking up, because the factorization changes the onset by itself."
+week-5,react-explore,2611.00236,inspection,True,True,"Across both encoder and decoder evaluations, we compare ProLand with AdamW, LoRA-Muon, fixed-step Manifold-LoRA, per-factor Muon, Riemannion, and sMuon."
+week-5,react-explore,2611.00236,inspection,True,True,"Across these 11 tasks, ProLand achieves the highest average score among the compared methods in every tested encoder and decoder model–rank configuration."
+week-5,react-explore,2611.00593,inspection,True,True,We tested the incremental value of row orthogonality while holding per-row norm treatment and gain granularity fixed.
+week-5,react-explore,2611.00593,inspection,True,True,"Beyond this small-model exception, no d > 1 d>1 realization provides a consistent advantage."
+week-5,react-explore,2610.37647,inspection,True,True,"At longer training horizons, MuonGS achieves lower validation perplexity than MuonH."
+week-5,react-explore,2610.37647,inspection,True,True,From Figure 6 we observe that MuonGS achieves a token-equivalent speedup over MuonH up to about 7-15% for longer training horizons.
+week-5,react-explore,2610.36386,inspection,True,True,"Although trained LoRAs contain substantial spectral redundancy, spectral reconstruction alone does not determine how much compression an adapter can functionally tolerate."
+week-5,react-explore,2610.36386,inspection,True,True,"Across 78 adapters from three public fleets, FRA improves worst-case and tail utility over uniform spectral compression in constrained-budget regimes."
+week-5,react-explore,2611.02052,inspection,True,True,"Exact classifier-factor gauges and six trained LoRA adapters exhibit the same coordinate dependence: Factor-coordinate rankings, clipping decisions, and adapter-compression masks can change while logits are preserved."
+week-5,react-explore,2611.02052,inspection,True,True,"GRR does not propose a better clipping rule, optimizer, or rank allocator."
+week-5,react-explore,2610.39610,inspection,True,True,We rerank the top-100 passages retrieved by BM25 and report nDCG@10 on seven datasets
+week-5,react-explore,2610.39610,inspection,True,True,"GistRank achieves an average nDCG@10 of 59.17, ranking second among all evaluated methods and trailing the strongest baseline, FullRank 100 , by 0.89 points."
+week-5,debate,2610.35112,inspection,False,False,The steepest fall in effective rank comes about 900 steps after the onset
+week-5,debate,2610.35112,inspection,True,True,"against a factorized full-rank control, capping W in W_{\text{in}} at rank 32, 24 or 16, all above the 13 directions its solution needs, never lowers the mean onset"
+week-5,debate,2611.00593,inspection,True,True,We examine fourteen variants of orthogonality training
+week-5,debate,2611.00593,inspection,True,True,no d > 1 d>1 used throughout the network reliably outperforms d = 1 d=1
+week-5,debate,2611.00236,inspection,True,True,"The spectral direction is therefore defined at the level of B ​ A BA , rather than independently in the two factor spaces"
+week-5,debate,2611.00236,inspection,True,True,"In the main language evaluations, ProLand achieves the highest task-averaged scores among the compared methods in the encoder setting and all seven decoder model–rank configurations."
+week-5,debate,2610.37647,inspection,True,True,"We tune learning rates on a multiplicative grid with ratio 2 \sqrt{2} similar to Wen et al. (2026) , separately for all optimizers, model sizes and training durations."
+week-5,debate,2610.37647,inspection,True,True,MuonGS achieves a token-equivalent speedup over MuonH up to about 7-15% for longer training horizons.
+week-5,debate,2610.36386,inspection,True,True,"Although trained LoRAs contain substantial spectral redundancy, spectral reconstruction alone does not determine how much compression an adapter can functionally tolerate."
+week-5,debate,2610.36386,inspection,True,True,"Across 78 adapters from three public fleets, FRA improves worst-case and tail utility over uniform spectral compression in constrained-budget regimes."
+week-5,debate,2610.37206,inspection,True,True,SimplexLoRA achieving the best average score at the same 0.24 % 0.24\% parameter budget as standard LoRA
+week-5,debate,2610.37206,inspection,True,True,"The improvement is most pronounced at low ranks ( r ∈ { 1 , 2 } r\in\{1,2\} )"
+week-5,debate,2610.39412,inspection,True,True,"On GPT-2 XL (1.56B parameters), Dobb with 16 blocks reaches a validation loss of 2.476, compared with 2.511 for Dion at rank fraction 1/16."
+week-5,debate,2610.39412,inspection,True,True,"Under FSDP on 32 H100 GPUs, Dobb reduces the amortized optimizer-call time from 124.1 ms for Dion to 9.2 ms."
+week-6,react,2611.02529,inspection,True,True,"Most of the advantage reported for Muon’s scaled weight decay is a tuning gap: when constant decay’s LR ⋅ \cdot WD product is tuned as carefully as the method’s, about 90% of the gain disappears at small scale."
+week-6,react,2611.02529,inspection,True,True,"A tuned comparison of Muon-SW and constant decay under the MAI-Base-2 LR ⋅ \cdot WD protocol on a source-scaled MoE ladder (three rungs, 1.9M to 15M active parameters, 81 completed runs)."
+week-6,react,2611.08924,inspection,True,True,"A considerable part of the QAT momentum lies outside its top- r r singular subspace, and projection-based methods discard this part at every step."
+week-6,react,2611.08924,inspection,True,True,This efficiency directly translates to a 15.3% to 19.5% reduction in total peak memory. This substantial memory reduction incurs minimal computational overhead. The training throughput decreases by less than 2% compared to standard AdamW in all evaluated cases.
+week-6,react,2611.08414,inspection,True,True,"Our experiments show that RL effective rank consistently decreases during training across the learning rates considered, while for models that benefit from SFT, the growth of effective rank accompanies better SFT performance at intermediate learning rates."
+week-6,react,2611.08414,inspection,True,True,Controlled comparisons identify group-mean baseline subtraction as a key source of these differences.
+week-6,react,2611.07349,inspection,True,True,"We characterize the first-order information boundary of standard factor gradients, showing that their unobservable subspace coincides with the normal space of the low-rank manifold."
+week-6,react,2611.07349,inspection,True,True,"On LLaMA3-8B, it raises the average commonsense score from 86.61 to 88.45 while reducing trainable parameters from 42.0M to 14.4M."
+week-6,react,2611.07349,inspection,True,True,The main audit overhead therefore comes from the additional backward probes and candidate forward evaluations rather than large-scale matrix operations.
+week-6,react,2611.06598,inspection,True,True,"R ⋆ ​ ( 0.90 ) R^{\star}(0.90) is therefore an operational, codec-dependent behavioral rate: the smallest measured reloadable adapter preserving at least 90% of the original fine-tuning gain."
+week-6,react,2611.06598,inspection,True,True,"near one bit per value, the adaptive code achieves lower relative weight RMSE than uniform quantization (0.54 versus 0.56), yet retains only 3% of the held-out gain, compared with 86% for the uniform code."
+week-6,react,2611.06598,inspection,True,True,"The damage is unevenly concentrated in the adapter’s leading singular directions, which compression appears to filter."
+week-6,react,2611.07859,inspection,True,True,Context management lets the agent expand the context around sources it has already retrieved and suppresses repeated snippets.
+week-6,react,2611.07859,inspection,True,True,"Across three agent models and three benchmarks, CORE achieves higher answer accuracy and evidence recall than Tongyi DeepResearch and OpenResearcher in every model–benchmark comparison, while returning substantially fewer tokens per search than Tongyi DeepResearch."
+week-6,react,2611.07174,inspection,True,True,"MapHub’s top 5% of papers hold about a third of it, and its top 10% about 70%, against 33% for a term-frequency baseline (TF-IDF 3 3 3 https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html of title and abstract against the portfolio) reading the same share."
+week-6,react,2611.07174,inspection,True,True,"MapHub is still under development, and the test is small. Its ratings are subjective: The first author, who built the tool, rated three of the five columns, and a rating shifts with the papers read just before it."
+week-6,react-explore,2611.06598,inspection,True,True,"the smallest serialized size of a compressed adapter that, once reloaded into the frozen base model, retains a fixed fraction of its held-out fine-tuning gain"
+week-6,react-explore,2611.06598,inspection,True,True,We therefore interpret Equation 7 as a retrospective empirical approximation rather than a prospectively validated prediction law.
+week-6,react-explore,2611.08414,inspection,True,True,both contrasts appear only once a group-mean baseline is subtracted from the reward
+week-6,react-explore,2611.08414,inspection,True,True,Both configurations achieve the highest reported mean accuracy in most evaluated settings.
+week-6,react-explore,2611.07349,inspection,True,True,their unobservable subspace coincides with the normal space of the low-rank manifold
+week-6,react-explore,2611.07349,inspection,True,True,"On LLaMA3-8B, it raises the average commonsense score from 86.61 to 88.45 while reducing trainable parameters from 42.0M to 14.4M."
+week-6,react-explore,2611.07349,inspection,True,True,The main audit overhead therefore comes from the additional backward probes and candidate forward evaluations rather than large-scale matrix operations.
+week-6,react-explore,2611.10792,inspection,True,True,constrain each additive update block to a fixed-rank matrix manifold while keeping the pretrained weights frozen
+week-6,react-explore,2611.10792,inspection,False,False,"ZO-RGD/ZO-RGD-S average 3.51 / 3.54 seconds per update versus LOZO’s 1.93, all at approximately 39.4 GB peak reserved memory"
+week-6,react-explore,2611.10212,inspection,True,True,"rank- 32 32 compression reduces the simulated communication payload by 40.5 % 40.5\% , from 385.39 to 229.34 GB"
+week-6,react-explore,2611.10212,inspection,False,False,"DisMUSE-LR and DisMUSE-Hybrid achieve test accuracies of 85.08% and 85.03%, respectively, illustrating the accuracy–communication trade-off."
+week-6,react-explore,2611.10212,inspection,False,False,We evaluate DisMUSE on image classification tasks
+week-6,react-explore,2611.04199,inspection,False,False,"the normalized memorization term rose with M on the training set, stayed near zero on held-out samples with freshly drawn noisy labels"
+week-6,react-explore,2611.04199,inspection,True,True,"The study used one architecture, a multilayer perceptron, and two small image datasets. It considered only synthetic class-conditional noise"
+week-6,react-explore,2611.07859,inspection,True,True,CORE searches at the passage level but returns evidence at the snippet level.
+week-6,react-explore,2611.07859,inspection,True,True,"Across three agent models and three benchmarks, CORE achieves higher answer accuracy and evidence recall than Tongyi DeepResearch and OpenResearcher in every model–benchmark comparison"
+week-6,debate,2611.06598,inspection,True,True,"Each adapter is trained once and then compressed over a range of operating points, without retraining."
+week-6,debate,2611.06598,inspection,True,True,final GSM8K accuracy rises from approximately 60% when trained at rank 1 to approximately 78–81% when trained at ranks 2–16.
+week-6,debate,2611.08414,inspection,False,False,RL with verifiable reward via group relative policy optimization (GRPO) [ 33 ] concentrates the spectrum of Δ ​ W t \\Delta W_{t} at every learning rate; whereas SFT expands it at moderate learning rates
+week-6,debate,2611.08414,inspection,True,True,both contrasts appear only once a group-mean baseline is subtracted from the reward
+week-6,debate,2611.07349,inspection,True,True,"On LLaMA3-8B, it raises the average commonsense score from 86.61 to 88.45 while reducing trainable parameters from 42.0M to 14.4M."
+week-6,debate,2611.07349,inspection,True,True,Table 4: Training time and peak CUDA memory on DTD with ViT-B/16. Method Training time (s) Peak CUDA memory (MiB) LoRA 789.83 3825.15 FlexLoRA 1006.75 6553.87 GEAR 1060.83 4458.21
+week-6,debate,2611.08924,inspection,False,False,Total Peak Memory (GB) 33.33 / 28.24 ( ↓ \\downarrow 15.3%) 43.93 / 37.19 ( ↓ \\downarrow 15.3%) 99.14 / 79.77 ( ↓ \\downarrow 19.5%)
+week-6,debate,2611.08924,inspection,True,True,Training Paradigm Q-Cfg ResQAdam GaLore-AdamW GaLore-AdamW8bit LDAdam AdaFactor From-Scratch QAT W2A16G128 20.05 30.61 30.39 28.57 33.01
+week-6,debate,2611.03633,inspection,True,True,"we pretrain OLMo-style 30M–600M models ( Groeneveld et al., 2024 ; Team OLMo et al., 2025 ) on 150 150 M to 154 154 B DCLM tokens"
+week-6,debate,2611.03633,inspection,True,True,On every dataset Muon is better than or level with AdamW below the crossover and AdamW is better beyond it.
+week-6,debate,2611.05022,inspection,True,True,We show that the number of Newton–Schulz steps can change the rank selected during the early stages of training
+week-6,debate,2611.05022,inspection,True,True,An immediate open question is whether similar dynamical descriptions can be established for more general models and under weaker assumptions.
+week-6,debate,2611.07859,inspection,True,True,CORE’s context manager lets the agent expand the context around previously retrieved sources and deduplicates snippets across searches.
+week-6,debate,2611.07859,inspection,True,True,"Across three agent models, CORE achieves the highest accuracy and evidence recall in every model–benchmark comparison"
+week-7,react,2611.17191,inspection,False,False,a penalty weight of λ = 0.01 \\lambda=0.01 lowers mean Wiki perplexity at every tested rank of at least 16 16 relative to unpenalized LoRA.
+week-7,react,2611.17191,inspection,True,True,"Fuller spectral utilization need not improve every perplexity metric, so effective rank should be interpreted jointly with mixture fit and the held-out probes."
+week-7,react,2611.11752,abstract,True,True,"three proximal policy optimization (PPO) attention updates have stable ranks of 9.6-18.3 but require 532-1,222 singular components to capture 80% of their energy."
+week-7,react,2611.11752,inspection,True,True,Assessing the task-level value of that energy requires evaluating models after spectral truncation.
+week-7,react,2611.16905,inspection,False,False,"FOAM uses half of SOAP’s matrix-parameter state at every size, and its measured peak memory at small size is + 7.4 % +7.4\\% over AdamW against + 12.9 % +12.9\\% for SOAP."
+week-7,react,2611.16905,inspection,True,True,"SOAP attains the lowest validation loss at every scale, with FOAM behind by 0.004 0.004 , 0.008 0.008 , and 0.005 0.005 nats at small, medium, and large, each within about one seed std."
+week-7,react,2611.17876,inspection,True,True,"a schedule selected at 162M and transferred without retuning to 1.4B is 0.26 nats worse than no decay when removed, overtakes it only after 73% of training, and ultimately finishes 0.028 nats better while also outperforming the best sampled constant-decay baseline."
+week-7,react,2611.17876,inspection,True,True,these runs do not locate the optimal duration.
+week-7,react,2611.13306,inspection,True,True,"Low-rank LoRA reduces the training rank to k k , whereas all HiLo variants keep rank 64 and compress only the communicated gradients"
+week-7,react,2611.13306,inspection,True,True,"On KK at rank 1 (1.6% of the bytes), HiLo + Spar reaches 81.6% pass@4 against 83.2% for Full Sync"
+week-7,react,2611.17784,inspection,True,True,"At the largest reported coefficient budgets, SCALAR obtains average accuracies of 88.9 on Qwen2.5-7B and 87.3 on LLaMA3-8B, compared with 88.8 and 87.4 for rank-8 LoRA."
+week-7,react,2611.17784,inspection,True,True,"SCALAR achieves the lowest peak memory among the evaluated PEFT methods, using 20% less memory than LoRA"
+week-7,react,2611.17784,inspection,True,True,Training throughput increases by 6% over LoRA
+week-7,react,2611.15600,inspection,True,True,"semantic relevance retrieves a broad candidate pool, while predicted utility determines which memories are retained under a fixed token budget."
+week-7,react,2611.15600,inspection,False,False,"On ALFWorld, MemCredit achieves 86.57 % 86.57\\% SR@50 under a 500-token historical-memory budget, compared with 65.67 % 65.67\\% for BM25 retrieval."
+week-7,react-explore,2611.17191,inspection,False,False,"In mixed-domain rank sweeps on three models, λ = 0.01 \\lambda=0.01 lowers mean Wiki perplexity at every tested rank of at least 16 16 relative to unpenalized LoRA, with mean Train PPL improving or increasing by at most 0.02 0.02 in all but one comparison."
+week-7,react-explore,2611.17191,inspection,True,True,"the penalty can improve retention without a large training-fit cost, but does not eliminate the learning–forgetting trade-off."
+week-7,react-explore,2611.11752,inspection,False,False,"Three attention updates from proximal policy optimization (PPO) have stable ranks 9.6 9.6 – 18.3 18.3 but require 532 532 – 1,222 1{,}222 components for 80 % 80\\% of their energy."
+week-7,react-explore,2611.17876,inspection,True,True,A 10% decay window starting at initialization beats both no decay and the best sampled constant at every scale (Table 1 ).
+week-7,react-explore,2611.17876,inspection,True,True,"These comparisons show that the benefit of an early window persists across the tested scales, but not that its magnitude follows a scaling law"
+week-7,react-explore,2611.17784,inspection,True,True,"On Qwen2.5-7B and LLaMA3-8B, SCALAR approaches rank-8 LoRA accuracy on commonsense reasoning using about 4% of its trainable parameters."
+week-7,react-explore,2611.17784,inspection,True,True,We report peak GPU memory with a device batch size of 16 and token throughput on 2 NVIDIA H20 GPUs.
+week-7,react-explore,2611.17784,inspection,True,True,"SCALAR achieves the lowest peak memory among the evaluated PEFT methods, using 20% less memory than LoRA, 15% less than NOLA, and 33% less than RandLoRA. Training throughput increases by 6% over LoRA"
+week-7,react-explore,2611.13306,inspection,True,True,Full synchronization ships the 139.5 MB adapter while HiLo ships 2.3 MB of rank-1 gradient factors.
+week-7,react-explore,2611.13306,inspection,False,False,62.5 62.5 33.1 ± \\pm 0.1 16.1 ± \\pm 0.2 2.06 × \\times 17.9 ± \\pm 0.0 8.1 ± \\pm 0.1 2.22 × \\times
+week-7,react-explore,2611.13306,inspection,True,True,"Unpaced, HiLo is 0.6 s slower, the cost of encoding and replay."
+week-7,react-explore,2611.14397,abstract,False,False,"We analyze LoRA in multiclass linear classification under a near-orthogonal task regime with $\\ell_2$-regularization, and characterize the optimal LoRA adapter across regularization regimes."
+week-7,react-explore,2611.14397,abstract,False,False,"in an intermediate regime of regularization parameters, the optimal adapter aligns with the \\emph{max-margin solution} on the fine-tuning data."
+week-7,react-explore,2611.15600,abstract,True,True,"At inference time, semantic relevance is used only for high-recall candidate generation, while predicted utility arbitrates which memories are retained under a fixed token budget"
+week-7,react-explore,2611.15600,abstract,True,True,We evaluate MemCredit on ALFWorld and WebShop against representative memory baselines.
+week-7,debate,2611.17191,inspection,False,False,a penalty weight of λ = 0.01 \\lambda=0.01 lowers mean Wiki perplexity at every tested rank of at least 16 16 relative to unpenalized LoRA.
+week-7,debate,2611.17191,inspection,True,True,"the penalty can improve retention without a large training-fit cost, but does not eliminate the learning–forgetting trade-off."
+week-7,debate,2611.11752,inspection,False,False,"Three attention updates from proximal policy optimization (PPO) have stable ranks 9.6 9.6 – 18.3 18.3 but require 532 532 – 1,222 1{,}222 components for 80 % 80\\% of their energy."
+week-7,debate,2611.11752,inspection,True,True,"Thus, low stable rank alone does not generally imply that a small number of singular components captures most of the update energy."
+week-7,debate,2611.16905,inspection,True,True,"SOAP attains the lowest validation loss at every scale, with FOAM behind by 0.004 0.004 , 0.008 0.008 , and 0.005 0.005 nats at small, medium, and large, each within about one seed std."
+week-7,debate,2611.16905,inspection,False,False,"FOAM uses half of SOAP’s matrix-parameter state at every size, and its measured peak memory at small size is + 7.4 % +7.4\\% over AdamW against + 12.9 % +12.9\\% for SOAP."
+week-7,debate,2611.17784,inspection,True,True,"On commonsense reasoning, SCALAR achieves accuracy comparable to LoRA with about 4% of its trainable parameters."
+week-7,debate,2611.17784,inspection,True,True,"SCALAR achieves the lowest peak memory among the evaluated PEFT methods, using 20% less memory than LoRA, 15% less than NOLA, and 33% less than RandLoRA. Training throughput increases by 6% over LoRA"
+week-7,debate,2611.13306,inspection,True,True,"HiLo replaces parameter transmission with compressed gradient dissemination and local optimizer replay, reducing synchronization traffic without lowering the training rank."
+week-7,debate,2611.13306,inspection,False,False,"HiLo with Spar maintains learning quality close to full synchronization while transmitting as little as 1.6% of the adapter bytes, and accelerates end-to-end updates by up to 2.2 × 2.2\\times under bandwidth constraints."
+week-7,debate,2611.19419,inspection,True,True,"Across scales, none of the evaluated matrix-structured recipes consistently improves the quality–trainer-time trade-off over the elementwise references: AdamW generally attains the lowest validation KL, while AdaGrad can be slightly faster at larger scale."
+week-7,debate,2611.19419,inspection,True,True,"The findings therefore do not rank optimizer families independently of factorization, routing, and implementation."
+week-7,debate,2611.14149,abstract,True,True,"This paper organizes research around six interrelated information-seeking capabilities and examines the learning signals, optimization methods, update loci, and credit-assignment mechanisms used to develop them."
+week-7,debate,2611.14149,abstract,True,True,"Existing studies report gains in retrieval routing, query refinement, multi-tool exploration, evidence-grounded reasoning, and resource-aware search, although the scope of behavioral evidence varies across capabilities."

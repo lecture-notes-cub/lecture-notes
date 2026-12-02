@@ -1,0 +1,517 @@
+{
+  "observations": {
+    "react/inspect_paper": 70,
+    "react/search_candidates": 24,
+    "react-explore/search_candidates": 29,
+    "react-explore/inspect_paper": 69,
+    "debate/search_candidates": 27,
+    "debate/inspect_paper": 66,
+    "debate/get_candidate_overview": 5,
+    "react-explore/get_candidate_overview": 7
+  },
+  "statuses": {
+    "inspect_paper/ok": 200,
+    "search_candidates/ok": 80,
+    "inspect_paper/unavailable": 5,
+    "get_candidate_overview/ok": 12
+  },
+  "other_statuses": [
+    {
+      "week": "week-1",
+      "variant": "react",
+      "line": 41,
+      "action": "inspect_paper",
+      "status": "unavailable",
+      "detail": "{'status': 'unavailable', 'source': 'https://arxiv.org/html/2609.35297v3', 'reason': 'arXiv HTTP 404', 'note': 'HTML article unavailable. No PDF extraction was attempted.', 'question': 'For LionMuon on 124M and 355M FineWeb pretraining, what are the exact matched-token loss and wall-c"
+    },
+    {
+      "week": "week-1",
+      "variant": "react-explore",
+      "line": 57,
+      "action": "inspect_paper",
+      "status": "unavailable",
+      "detail": "{'status': 'unavailable', 'source': 'https://arxiv.org/html/2609.35297v3', 'reason': 'arXiv HTTP 404', 'note': 'HTML article unavailable. No PDF extraction was attempted.', 'question': 'In matched language-model pretraining runs, what model sizes, token budgets, hardware, and baseline"
+    },
+    {
+      "week": "week-1",
+      "variant": "debate",
+      "line": 40,
+      "action": "inspect_paper",
+      "status": "unavailable",
+      "detail": "{'status': 'unavailable', 'source': 'https://arxiv.org/html/2609.35297v3', 'reason': 'arXiv HTTP 404', 'note': 'HTML article unavailable. No PDF extraction was attempted.', 'question': 'For 124M and 355M FineWeb pretraining, what matched-token loss, wall-clock time, peak GPU memory, o"
+    },
+    {
+      "week": "week-4",
+      "variant": "react-explore",
+      "line": 109,
+      "action": "inspect_paper",
+      "status": "unavailable",
+      "detail": "{'status': 'unavailable', 'source': 'https://arxiv.org/html/2610.29864v1', 'reason': 'arXiv HTTP 404', 'note': 'HTML article unavailable. No PDF extraction was attempted.', 'question': 'Under what assumptions are the time-evolving singular-value distributions derived for two-layer lin"
+    },
+    {
+      "week": "week-5",
+      "variant": "react-explore",
+      "line": 97,
+      "action": "inspect_paper",
+      "status": "unavailable",
+      "detail": "{'status': 'unavailable', 'source': 'https://arxiv.org/html/2610.40362v1', 'reason': 'arXiv HTTP 404', 'note': 'HTML article unavailable. No PDF extraction was attempted.', 'question': 'In the 128B-token MoE pretraining experiments, how are weight-normalized training, weight decay, AI"
+    }
+  ],
+  "repeated_identical_actions": [
+    [
+      "week-5",
+      "react-explore",
+      104,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ],
+    [
+      "week-5",
+      "react-explore",
+      116,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ],
+    [
+      "week-5",
+      "debate",
+      95,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ],
+    [
+      "week-7",
+      "react-explore",
+      68,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ],
+    [
+      "week-7",
+      "react-explore",
+      76,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ],
+    [
+      "week-7",
+      "debate",
+      103,
+      "get_candidate_overview",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "selection_checks": [
+    {
+      "week": "week-1",
+      "line": 73,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2609.40127",
+        "2610.04249",
+        "2610.04204",
+        "2609.34264",
+        "2609.37027",
+        "2610.04507",
+        "2609.37590"
+      ],
+      "final": [
+        "2609.40127",
+        "2610.04249",
+        "2610.04204",
+        "2609.34264",
+        "2610.04507",
+        "2609.37590",
+        "2609.35297"
+      ],
+      "draft_labels": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "final_labels": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "week": "week-2",
+      "line": 73,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2610.11730",
+        "2610.10965",
+        "2610.06116",
+        "2610.06621",
+        "2610.06647",
+        "2610.14393",
+        "2610.10590"
+      ],
+      "final": [
+        "2610.11730",
+        "2610.10965",
+        "2610.06116",
+        "2610.06621",
+        "2610.08049",
+        "2610.06647",
+        "2610.10590"
+      ],
+      "draft_labels": [
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "final_labels": [
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "week": "week-3",
+      "line": 61,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2610.23571",
+        "2610.17429",
+        "2610.19844",
+        "2610.22794",
+        "2610.23343",
+        "2610.17730",
+        "2610.19761"
+      ],
+      "final": [
+        "2610.23571",
+        "2610.17429",
+        "2610.19844",
+        "2610.23343",
+        "2610.19700",
+        "2610.16161",
+        "2610.20857"
+      ],
+      "draft_labels": [
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        null
+      ],
+      "final_labels": [
+        0.5,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        1.0,
+        0.5
+      ]
+    },
+    {
+      "week": "week-4",
+      "line": 97,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2610.31897",
+        "2610.32142",
+        "2610.30280",
+        "2610.32878",
+        "2610.33846",
+        "2610.26836",
+        "2610.32854"
+      ],
+      "final": [
+        "2610.31897",
+        "2610.32142",
+        "2610.30280",
+        "2610.32878",
+        "2610.33846",
+        "2610.26836",
+        "2610.30676"
+      ],
+      "draft_labels": [
+        0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "final_labels": [
+        0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "week": "week-5",
+      "line": 85,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2610.35112",
+        "2611.00236",
+        "2611.00593",
+        "2610.37647",
+        "2610.37062",
+        "2610.36386",
+        "2610.37206"
+      ],
+      "final": [
+        "2610.35112",
+        "2611.00236",
+        "2611.00593",
+        "2610.37647",
+        "2610.36386",
+        "2611.02052",
+        "2610.39610"
+      ],
+      "draft_labels": [
+        0.5,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        0.5,
+        1.0
+      ],
+      "final_labels": [
+        0.5,
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "week": "week-6",
+      "line": 101,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2611.06598",
+        "2611.08414",
+        "2611.08924",
+        "2611.07349",
+        "2611.03633",
+        "2611.05022",
+        "2611.07859"
+      ],
+      "final": [
+        "2611.06598",
+        "2611.08414",
+        "2611.07349",
+        "2611.10792",
+        "2611.10212",
+        "2611.04199",
+        "2611.07859"
+      ],
+      "draft_labels": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        1.0,
+        0.0,
+        1
+      ],
+      "final_labels": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        1
+      ]
+    },
+    {
+      "week": "week-7",
+      "line": 85,
+      "verdict": "revise",
+      "retrieval": null,
+      "draft": [
+        "2611.17191",
+        "2611.11752",
+        "2611.17876",
+        "2611.17784",
+        "2611.13306",
+        "2611.19419",
+        "2611.14149"
+      ],
+      "final": [
+        "2611.17191",
+        "2611.11752",
+        "2611.17876",
+        "2611.17784",
+        "2611.13306",
+        "2611.14397",
+        "2611.15600"
+      ],
+      "draft_labels": [
+        0.5,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        0.5,
+        0.0
+      ],
+      "final_labels": [
+        0.5,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "debate": [
+    {
+      "week": "week-1",
+      "line": 20,
+      "count": 7,
+      "ids": [
+        "2610.02283",
+        "2609.36301",
+        "2610.04226",
+        "2610.03306",
+        "2609.37745",
+        "2609.37590",
+        "2610.02462"
+      ],
+      "kept": []
+    },
+    {
+      "week": "week-2",
+      "line": 20,
+      "count": 10,
+      "ids": [
+        "2610.15965",
+        "2610.06647",
+        "2610.05800",
+        "2610.12728",
+        "2610.11620",
+        "2610.15398",
+        "2610.10085",
+        "2610.14558",
+        "2610.09342",
+        "2610.07553"
+      ],
+      "kept": [
+        "2610.06647"
+      ]
+    },
+    {
+      "week": "week-3",
+      "line": 20,
+      "count": 12,
+      "ids": [
+        "2610.24816",
+        "2610.19700",
+        "2610.16533",
+        "2610.24938",
+        "2610.19033",
+        "2610.18516",
+        "2610.22650",
+        "2610.22883",
+        "2610.22621",
+        "2610.22925",
+        "2610.16664",
+        "2610.23434"
+      ],
+      "kept": []
+    },
+    {
+      "week": "week-4",
+      "line": 20,
+      "count": 3,
+      "ids": [
+        "2610.28072",
+        "2610.32026",
+        "2610.27444"
+      ],
+      "kept": [
+        "2610.28072"
+      ]
+    },
+    {
+      "week": "week-5",
+      "line": 20,
+      "count": 2,
+      "ids": [
+        "2610.39610",
+        "2611.02052"
+      ],
+      "kept": []
+    },
+    {
+      "week": "week-6",
+      "line": 20,
+      "count": 4,
+      "ids": [
+        "2611.07598",
+        "2611.04323",
+        "2611.04239",
+        "2611.12961"
+      ],
+      "kept": []
+    },
+    {
+      "week": "week-7",
+      "line": 20,
+      "count": 5,
+      "ids": [
+        "2611.17072",
+        "2611.13276",
+        "2611.13534",
+        "2611.16384",
+        "2611.15426"
+      ],
+      "kept": []
+    }
+  ]
+}

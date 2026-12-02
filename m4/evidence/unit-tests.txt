@@ -1,0 +1,57 @@
+BLIND SAMPLE READY: 1 papers; 0 previously labeled
+BLIND SAMPLE READY: 1 papers; 0 previously labeled
+======================================================================
+ERROR: test_corrupted_fingerprint_is_detected (test_user_profile.ProfileStoreTests.test_corrupted_fingerprint_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 634, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\yulya\\AppData\\Local\\Temp\\tmpknl_1mn4\\data\\digest.sqlite3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 891, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\yulya\\AppData\\Local\\Temp\\tmpknl_1mn4\\data\\digest.sqlite3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 923, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 903, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 796, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 631, in _rmtree_unsafe
+    _rmtree_unsafe(fullname, onexc)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 636, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 894, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 903, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 796, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 612, in _rmtree_unsafe
+    onexc(os.scandir, path, err)
+  File "C:\Users\yulya\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 609, in _rmtree_unsafe
+    with os.scandir(path) as scandir_it:
+         ^^^^^^^^^^^^^^^^
+NotADirectoryError: [WinError 267] Неверно задано имя папки: 'C:\\Users\\yulya\\AppData\\Local\\Temp\\tmpknl_1mn4\\data\\digest.sqlite3'
+
+======================================================================
+FAIL: test_feature_is_required_but_other_entries_have_no_x_post_links (test_x_attention.XPipelineTests.test_feature_is_required_but_other_entries_have_no_x_post_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\yulya\AppData\Local\Temp\digest-review2-e776ea94546a495b9a782c4a2c66c797\tests\test_x_attention.py", line 267, in test_feature_is_required_but_other_entries_have_no_x_post_links
+    self.assertEqual(len(result["papers"]), 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 148 tests in 48.616s
+
+FAILED (failures=1, errors=1)

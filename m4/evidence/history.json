@@ -1,0 +1,40 @@
+{
+  "commit": "0b8b0d0f5ebf7eb9319f9adf9ee170cf57225652",
+  "reachable_commits": 7,
+  "blobs": 1026,
+  "blob_bytes": 1097257997,
+  "credential_patterns": [
+    "OpenAI-style token",
+    "GitHub token",
+    "AWS key id",
+    "PEM private key header",
+    "Slack token",
+    "Google API key",
+    "named credential assignment"
+  ],
+  "matches": [],
+  "lfs_payloads_scanned": 1,
+  "lfs_payloads_unavailable": 0,
+  "profile_data": {
+    "researcher_profiles/dmitrii.txt": {
+      "bytes": 1685,
+      "email_shaped_strings": false,
+      "contains_web_links": false
+    },
+    "researcher_profiles/roman.txt": {
+      "bytes": 1538,
+      "email_shaped_strings": false,
+      "contains_web_links": false
+    },
+    "eval/runs/weekly-20261118/profile.json": {
+      "bytes": 5909,
+      "email_shaped_strings": false,
+      "contains_web_links": false
+    },
+    "eval/runs/weekly-20261118/week-2/debate/calls.jsonl": {
+      "bytes": 3491984,
+      "email_shaped_strings": false,
+      "contains_web_links": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+unique reachable objects {'commit': 8, 'tree': 356, 'blob': 1045}
+patterns ['openai_like', 'github_like', 'aws_key_id', 'private_key', 'slack_like', 'google_like', 'jwt_like', 'email_like']
+blobs with one or more matches by pattern {'email_like': 207}
+email-like matches by path prefix {'data/traces': 1, 'eval/failure_traces': 1, 'eval/runs': 204, 'data/digest.sqlite3': 1}
+Values omitted. Heuristic only. Raw Git blobs, including SQLite bytes. No local ignored files or remote-only history.

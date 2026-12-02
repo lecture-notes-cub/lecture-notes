@@ -1,0 +1,23 @@
+bm25 {'score': 0.489796, 'original_score': 0.489796, 'interesting': 2, 'uninteresting': 2.142857}
+  tool actions {} statuses {}
+e5 {'score': 0.469388, 'original_score': 0.469388, 'interesting': 1.857143, 'uninteresting': 2.285714}
+  tool actions {} statuses {}
+react {'score': 0.55102, 'original_score': 0.530612, 'interesting': 2.428571, 'uninteresting': 1.714286, 'steps': 14.428571, 'actions': 14.428571, 'llm_calls': 22.571429, 'tool_calls': 13.428571, 'input_tokens': 1057335.571429, 'output_tokens': 10880.857143, 'estimated_usd': 2.22348, 'wall_seconds': 354.613711, 'llm_seconds': 326.54888}
+  tool actions {'inspect_paper': 70, 'search_candidates': 24} statuses {('inspect_paper', 'ok'): 69, ('search_candidates', 'ok'): 24, ('inspect_paper', 'unavailable'): 1}
+react-explore {'score': 0.571429, 'original_score': 0.55102, 'interesting': 2.428571, 'uninteresting': 1.428571, 'steps': 18, 'actions': 17, 'llm_calls': 25, 'tool_calls': 15, 'input_tokens': 1086080.285714, 'output_tokens': 12418.571429, 'estimated_usd': 2.296346, 'wall_seconds': 385.418178, 'llm_seconds': 372.464818}
+  tool actions {'search_candidates': 29, 'inspect_paper': 69, 'get_candidate_overview': 7} statuses {('search_candidates', 'ok'): 29, ('inspect_paper', 'ok'): 66, ('inspect_paper', 'unavailable'): 3, ('get_candidate_overview', 'ok'): 7}
+debate {'score': 0.602041, 'original_score': 0.581633, 'interesting': 2.571429, 'uninteresting': 1.142857, 'steps': 17, 'actions': 15, 'llm_calls': 23.857143, 'tool_calls': 14, 'input_tokens': 1033464.857143, 'output_tokens': 14192, 'estimated_usd': 2.20885, 'wall_seconds': 412.842031, 'llm_seconds': 398.939814}
+  tool actions {'search_candidates': 27, 'inspect_paper': 66, 'get_candidate_overview': 5} statuses {('search_candidates', 'ok'): 27, ('inspect_paper', 'ok'): 65, ('inspect_paper', 'unavailable'): 1, ('get_candidate_overview', 'ok'): 5}
+numeric mismatches: none for asserted fields
+nonverbatim citation items 26 Counter({('debate', 'inspection'): 9, ('react-explore', 'inspection'): 9, ('react', 'inspection'): 5, ('react-explore', 'abstract'): 3})
+first examples [{'week': 'week-1', 'variant': 'react-explore', 'paper_id': '2609.35297', 'source': 'abstract', 'quote': 'Muon’s compute and communication are paid once per $P$ steps, and the optimizer state is half of AdamW’s.', 'visible_passages': 1}, {'week': 'week-2', 'variant': 'debate', 'paper_id': '2610.06116', 'source': 'inspection', 'quote': 'Compared with Muon, ORCA reduces the final loss by 0.0194 at 350M and 0.0244 at 1.3B', 'visible_passages': 6}, {'week': 'week-2', 'variant': 'debate', 'paper_id': '2610.06621', 'source': 'inspection', 'quote': 'We use a two-by-two design: freeze A or B, each on the top or bottom band, while retaining the same pretrained model, data, adapted modules and training budget.', 'visible_passages': 6}, {'week': 'week-3', 'variant': 'react-explore', 'paper_id': '2610.23571', 'source': 'inspection', 'quote': 'On the unpruned models, Muon achieves lower perplexity ( 10.92 10.92 versus 12.84 12.84 for BMuon), but its performance degrades rapidly under pruning. In contrast, BMuon preserves its unpruned performance up to 80 % 80\\\\% pruning, reaching 12.86 12.86 with activation ranking and 12.85 12.85 with μ \\\\mu ranking.', 'visible_passages': 6}]
+react 10 0.81 0.03162277660168378 0.75 0.85 original mean 0.76
+react-explore 10 0.8200000000000001 0.053748384988657 0.7 0.9 original mean 0.73
+repetition did not complete eval\runs\repeated-1000-20261118\repeat-18\debate\outcome.json failed ValueError('Reviewer must assess every supplied candidate')
+debate 9 0.7444444444444445 0.058333333333333334 0.65 0.85 original mean 0.6777777777777778
+Weekly paired bootstrap recomputation
+Debate minus ReAct in units of 0.5/7 by week: -1, 3, 0, 1, 4, -1, -1
+Mean: 0.051020
+Exact resampling of seven windows with replacement (7^7 ordered samples).
+2.5th and 97.5th percentiles: -0.040816, 0.153061.
+Wins/ties/losses: 3/1/3.

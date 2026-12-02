@@ -1,0 +1,71 @@
+{
+  "ids": [
+    "2610.11730",
+    "2610.10965",
+    "2610.06116",
+    "2610.08049",
+    "2610.06621",
+    "2610.09122",
+    "2610.10590"
+  ],
+  "ratings": [
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.0
+  ],
+  "original_ids": [
+    "2610.11730",
+    "2610.06116",
+    "2610.10965",
+    "2610.06621",
+    "2610.09122",
+    "2610.06647",
+    "2610.10590"
+  ],
+  "overlap": 6,
+  "min_relevance": 0.7142857142857143,
+  "max_relevance": 0.7142857142857143,
+  "new_fixtures": [],
+  "stats": {
+    "fetched_count": 3311,
+    "candidate_count": 3311,
+    "llm_calls": 22,
+    "steps": 16,
+    "inspections": 9,
+    "expansions": 3,
+    "screened": 49,
+    "usage": {
+      "recorded_calls": 22,
+      "llm_latency_seconds": 337.0368796995608,
+      "input_tokens": 862082,
+      "output_tokens": 13233,
+      "estimated_api_cost_usd": null,
+      "calls_without_usage": 0,
+      "cost_note": "API-equivalent estimate using standard GPT-5.6-Luna rates checked 2026-11-17: $0.20/M input, $1.20/M output; above 272K input, $0.40/M and $1.80/M. Assumes all input is uncached; excludes cache writes and external tools. Not actual Codex subscription billing. Unknown usage/model yields null cost.",
+      "price_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+    },
+    "tool_calls": 13,
+    "tool_latency_seconds": 60.27619050000794
+  },
+  "outcome": {
+    "task": "week-2",
+    "variant": "debate",
+    "run_id": "bd62b042a4d347cbacfc7595558dcf05",
+    "status": "completed",
+    "error": null,
+    "selected": [
+      "2610.11730",
+      "2610.10965",
+      "2610.06116",
+      "2610.08049",
+      "2610.06621",
+      "2610.09122",
+      "2610.10590"
+    ],
+    "latency_this_invocation_seconds": 362.88696279993746
+  }
+}

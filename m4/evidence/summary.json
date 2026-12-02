@@ -1,0 +1,111 @@
+{
+  "weekly": {
+    "bm25": {
+      "relevance": 0.4897959183673469,
+      "steps": 0,
+      "calls": 0,
+      "tools": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0,
+      "latency_s": 0.10042767671291672
+    },
+    "e5": {
+      "relevance": 0.46938775510204084,
+      "steps": 0,
+      "calls": 0,
+      "tools": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0,
+      "latency_s": 7.7830708731462
+    },
+    "react": {
+      "relevance": 0.5510204081632653,
+      "steps": 14.428571428571429,
+      "calls": 22.571428571428573,
+      "tools": 13.428571428571429,
+      "input_tokens": 1057335.5714285714,
+      "output_tokens": 10880.857142857143,
+      "usd": 2.2234797142857143,
+      "latency_s": 354.61371100028293
+    },
+    "react-explore": {
+      "relevance": 0.5714285714285714,
+      "steps": 18,
+      "calls": 25,
+      "tools": 15,
+      "input_tokens": 1086080.2857142857,
+      "output_tokens": 12418.57142857143,
+      "usd": 2.296346285714286,
+      "latency_s": 385.4181779345672
+    },
+    "debate": {
+      "relevance": 0.6020408163265306,
+      "steps": 17,
+      "calls": 23.857142857142858,
+      "tools": 14,
+      "input_tokens": 1033464.8571428572,
+      "output_tokens": 14192,
+      "usd": 2.2088497142857144,
+      "latency_s": 412.8420308151399
+    }
+  },
+  "weeks": {
+    "week-1": 4344,
+    "week-2": 3311,
+    "week-3": 3194,
+    "week-4": 2674,
+    "week-5": 2669,
+    "week-6": 2673,
+    "week-7": 2141
+  },
+  "paired_weekly_gain_in_rating_points": [
+    -0.5,
+    1.5,
+    0.0,
+    0.5,
+    2.0,
+    -0.5,
+    -0.5
+  ],
+  "paired_bootstrap_ci": [
+    -0.04081632653061224,
+    0.15306122448979592
+  ],
+  "pooled": 122,
+  "repeats": {
+    "react": {
+      "attempts": 10,
+      "completed": 10,
+      "mean": 0.81,
+      "sd": 0.03162277660168378,
+      "min": 0.75,
+      "max": 0.85,
+      "if_no_digest_scores_zero": 0.8099999999999999
+    },
+    "react-explore": {
+      "attempts": 10,
+      "completed": 10,
+      "mean": 0.8200000000000001,
+      "sd": 0.053748384988657,
+      "min": 0.7,
+      "max": 0.9,
+      "if_no_digest_scores_zero": 0.82
+    },
+    "debate": {
+      "attempts": 10,
+      "completed": 9,
+      "mean": 0.7444444444444445,
+      "sd": 0.058333333333333334,
+      "min": 0.65,
+      "max": 0.85,
+      "if_no_digest_scores_zero": 0.67
+    }
+  },
+  "quote_counts": {
+    "total": 307,
+    "exact": 281,
+    "normalized": 281
+  }
+}

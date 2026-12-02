@@ -1,0 +1,66 @@
+{
+  "run_id": "2c8a8121a85543e5a9fec2c71fb33b8f",
+  "status": "completed",
+  "user_id": "review-fixture",
+  "profile_fingerprint": "24ebd259d0aefe83a067d2ecb9a3803a80b93e98bd3de5a61fc12b6012159d57",
+  "pipeline_version": "react-v2",
+  "categories": [
+    "cs.LG"
+  ],
+  "date_from": "2026-10-01",
+  "date_to": "2026-10-01",
+  "papers": [
+    {
+      "paper_id": "2610.90001",
+      "summary": "Benchmarks low-rank gradient compression in transformer training and reports 30% less gradient storage at equal validation loss.",
+      "relevance": "Directly addresses evaluated, memory-efficient training using low-rank gradients.",
+      "evidence": [
+        {
+          "source": "abstract",
+          "quote": "We benchmark low-rank gradient compression during transformer training."
+        },
+        {
+          "source": "abstract",
+          "quote": "On the same held-out task, gradient storage fell by 30 percent at equal validation loss."
+        }
+      ],
+      "title": "Low-rank gradients for training",
+      "url": "https://arxiv.org/abs/2610.90001v1",
+      "version": 1,
+      "code": {
+        "status": "not_checked"
+      },
+      "attention": {
+        "status": "not_checked",
+        "level": "unknown"
+      },
+      "featured_on_x": false
+    }
+  ],
+  "x_feature": null,
+  "limitations": [
+    "Baseline details and experimental controls were not inspected.",
+    "Code availability was not checked."
+  ],
+  "stats": {
+    "fetched_count": 2,
+    "candidate_count": 2,
+    "llm_calls": 2,
+    "steps": 1,
+    "inspections": 0,
+    "expansions": 0,
+    "screened": 2,
+    "usage": {
+      "recorded_calls": 2,
+      "llm_latency_seconds": 13.8206411000574,
+      "input_tokens": 12331,
+      "output_tokens": 346,
+      "estimated_api_cost_usd": null,
+      "calls_without_usage": 0,
+      "cost_note": "API-equivalent estimate using standard GPT-5.6-Luna rates checked 2026-11-17: $0.20/M input, $1.20/M output; above 272K input, $0.40/M and $1.80/M. Assumes all input is uncached; excludes cache writes and external tools. Not actual Codex subscription billing. Unknown usage/model yields null cost.",
+      "price_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+    },
+    "tool_calls": 0,
+    "tool_latency_seconds": 0.0
+  }
+}
