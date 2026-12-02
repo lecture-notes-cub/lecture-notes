@@ -73,16 +73,51 @@ Python filters the corpus, ranks candidates, validates paper IDs, enforces uniqu
 
 ## Cross-team meeting · 2 December 2026
 
-**17:30–17:45 CET (Europe/Berlin)** · Iuliia Liutova, Dzhamilia Erkenova, Dmitrii Andriianov and Roman Mishura. The questions are recorded in English and Russian. Answers summarize the team’s account.
+**Time** 17:30–17:45 CET (Europe/Berlin)
 
-| Topic | Question discussed | Team’s response |
-|---|---|---|
-| Winner selection | **EN** Why choose Debate despite the lower repeat score and uncertain weekly lead? Would you choose it in real use? **RU** Почему вы выбрали Debate при более низком результате в повторном эксперименте и статистически неубедительном преимуществе по неделям? Выбрали бы вы его для реального использования? | Dmitrii manually rated his interest in papers for Weekly. The team described the second dataset as about 30 previously liked papers plus roughly 1,000 others assumed uninteresting. They regarded it as exploratory and gave the weekly benchmark greater weight. The recorded answer explains the benchmark preference. A separate deployment decision was left open. |
-| Experimental design | **EN** Did you isolate the effect of Debate from retrieval and ranking? **RU** Проводили ли вы эксперименты, позволяющие отделить эффект Debate от retrieval и ranking? | No additional controlled experiment was run. |
-| Evaluation and evidence | **EN** With 26 of 307 quotations differing from the source, how do you check factual accuracy and the M1 target of 95% claim support? **RU** Как вы проверяете фактическую корректность дайджеста и цель M1 в 95% подтверждённых утверждений, если 26 из 307 цитат не совпадают дословно? | The team considered minor paraphrasing acceptable when meaning survives and expected significant semantic distortion or hallucination to be relatively rare with modern models. They supplied no measured claim-support rate. |
-| Reliability | **EN** Why did 29 reviews for 30 papers end a run, and how are failures and retries counted? **RU** Почему запуск завершился ошибкой после оценки 29 из 30 статей и как вы учитываете сбои и повторные попытки? | Restarting the application can recover the task. The team reported no safeguard to prevent this omission. The meeting record specifies no retry-accounting rule. The original and recovered outcomes are shown separately above. |
+**Attendees** Iuliia Liutova, Dzhamilia Erkenova, Dmitrii Andriianov and Roman Mishura
 
-The meeting description explains why the authors trust weekly preferences. For reproducible counts, the frozen repeat sample records exactly 1,000 total papers, including 122 carried-over human judgments and 878 assumed negatives. [Frozen repeat sample][pool]
+### 1. Winner selection
+
+**Question**
+
+Why did you choose Debate as the winner, given that it performed worse in the repeated experiment (0.744 versus 0.810 and 0.820), and its advantage in the weekly evaluation is statistically inconclusive? Would you also choose Debate for real-world use?
+
+**Answer**
+
+**Reliability of the experimental results.** Two experiments were conducted: Weekly (without repetitions) and a second experiment with repetitions. For the Weekly experiment, Dima manually labelled the dataset, evaluating which articles were genuinely interesting to him and which were not. For the second experiment, he selected 30 previously liked articles from his account and added approximately 1,000 other articles, automatically labelling them as uninteresting. Consequently, the second dataset is less representative and was included primarily for exploratory purposes. The team considers the Weekly benchmark more reliable due to its higher-quality dataset and therefore prioritizes its results when evaluating the agent's performance.
+
+### 2. Experimental design
+
+**Question**
+
+The architectures differ not only in their decision-making strategies but also in retrieval and ranking. Did you conduct any additional experiments to determine whether the improvement comes specifically from the Debate mechanism rather than other components?
+
+**Answer**
+
+**No.**
+
+### 3. Evaluation and evidence quality
+
+**Question**
+
+The current metric evaluates the relevance of selected papers but not the factual accuracy of the summaries. Additionally, we found that 26 out of 307 quotations did not match their sources verbatim. How do you verify the factual accuracy of the digest and assess the 95% claim-support target defined in M1?
+
+**Answer**
+
+**Quotation accuracy.** The team reconsidered whether quotations need to reproduce the original text verbatim. They concluded that minor paraphrasing may be acceptable in the context of a digest, provided that the original meaning is preserved. Given the capabilities of modern language models, the team expects the risk of significant semantic distortion or hallucinations to be relatively low.
+
+### 4. Reliability
+
+**Question**
+
+In one repeated experiment, Debate failed completely because a reviewer assessed 29 out of 30 papers. Why can’t the agent recover from such an error? How do you account for failed runs and retries when comparing architectures?
+
+**Answer**
+
+**Recovery and safeguards.** The issue can be resolved by restarting the application. However, there are currently no safeguards in place to prevent this behaviour from occurring in the first place.
+
+**Reviewers’ note on the dataset.** The counts in the first answer reflect the team’s description during the meeting. The frozen repeat sample records exactly 1,000 papers in total, including 122 carried-over human judgments and 878 assumed negatives. [Frozen repeat sample][pool]
 
 ## What the team did well
 
