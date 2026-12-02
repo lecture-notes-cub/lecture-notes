@@ -2,6 +2,10 @@
 
 **Group:** Dzhamilia Erkenova, Iuliia Liutova
 
+## M4 peer review of AI Research Digest Agent
+
+[Presentation (PDF)](m4/peer-review-presentation.pdf) | [PowerPoint](m4/peer-review-presentation.pptx) | [10-minute script](m4/presentation-script.md) | [Full review](REVIEW.md)
+
 # Task definition
 
 ### What does the agent do?
