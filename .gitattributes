@@ -1,0 +1,4 @@
+# These frozen evaluation inputs are fingerprinted byte for byte.
+/eval/key_claims.json text eol=lf
+/eval/lecture_excerpt.json text eol=lf
+/eval/tasks.json text eol=lf

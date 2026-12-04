@@ -6,11 +6,12 @@ This project uses the documented APIs below; it does not vendor their source.
 |---|---|---|
 | Ollama | Local inference server | MIT, https://github.com/ollama/ollama |
 | Qwen3-4B-Thinking-2507 (tested `qwen3:4b` tag) | Agent, baseline, optional judge | Apache-2.0, https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507 |
+| Qwen2.5-VL-3B (`qwen2.5vl:3b` tag) | Optional lecture frame analysis | Apache-2.0, https://ollama.com/library/qwen2.5vl:3b |
 | faster-whisper | Local ASR | MIT, https://github.com/SYSTRAN/faster-whisper |
 | Whisper small.en weights | English speech recognition | MIT, https://huggingface.co/Systran/faster-whisper-small.en |
 | CTranslate2 | ASR inference | MIT, https://github.com/OpenNMT/CTranslate2 |
 | PyAV | Audio decoding | BSD-3-Clause, https://github.com/PyAV-Org/PyAV |
-| FFmpeg | Audio extraction | LGPL/GPL depending on installed build, https://ffmpeg.org/legal.html |
+| FFmpeg | Audio and frame extraction | LGPL/GPL depending on installed build, https://ffmpeg.org/legal.html |
 | yt-dlp | Optional lecture download | Unlicense (some bundled components differ), https://github.com/yt-dlp/yt-dlp |
 | pytest | Tests | MIT, https://github.com/pytest-dev/pytest |
 | pypdf | Development-only reference inspection | BSD-3-Clause, https://github.com/py-pdf/pypdf |

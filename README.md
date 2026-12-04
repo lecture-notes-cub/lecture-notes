@@ -91,7 +91,7 @@ uv run lecture-notes run \
 
 This first runs local English ASR (`small.en`, CPU int8 by default), then the
 model-directed notes loop. It also saves the timestamped transcript and ASR trace.
-Video is accepted for its **audio track only**: slides/board text are not analyzed.
+The default `m2_loop` uses the audio track. Use `m2_loop_vision` to include visible writing.
 Use `--asr-model small` for multilingual Whisper; multilingual quality is not evaluated.
 Prefer 2–10 minute sections for this MVP; whole-lecture coverage is not guaranteed.
 
@@ -107,6 +107,32 @@ uv run lecture-notes run --transcript runs/transcript.json \
 Optional terminology/context: `--context glossary.md` (UTF-8 text, maximum 12,000
 characters). Context is explicitly marked as non-lecture evidence. PDF ingestion
 is not implemented; the supplied conspect is used only as evaluation reference.
+
+### Include handwritten or on-screen material
+
+Install FFmpeg and run Ollama with the notes and vision models. The models are
+selected independently via `--model` and `--vision-model`.
+
+```bash
+ollama pull qwen3:4b
+ollama pull qwen2.5vl:3b
+uv run lecture-notes run --variant m2_loop_vision \
+  --media /path/to/lecture.mp4 --start 0 --end 180 \
+  --task "Make study notes with definitions and worked examples." \
+  --output runs/vision-demo/notes.md
+```
+
+FFmpeg saves the first decoded frame in each five-second interval, starting at
+the requested clip start. A clip shorter than five seconds yields one screenshot
+when it contains a decodable frame. The vision model receives small batches of
+screenshots and nearby ASR text and extracts timestamped observations for the
+notes loop. Sampling is time-based, so page changes and scrolls between samples
+can be missed. If the run omits `--end`, it ends at the transcript's last segment.
+
+To reuse a transcript, replace `--media lecture.mp4` with
+`--transcript transcript.json --video lecture.mp4`. Both files must use the same
+timeline. The trace contains the submitted images and extracted observations.
+Statistics include frame count, vision calls, and vision latency.
 
 ### GPU ASR
 
@@ -131,7 +157,7 @@ uv run lecture-notes eval --output runs/eval-smoke --limit 2
 uv run lecture-notes eval --output runs/eval-full --judge
 ```
 
-By default, M3 evaluation runs `m2_loop`, `lean_loop`, `claim_check`, and the
+Without video, evaluation runs `m2_loop`, `lean_loop`, `claim_check`, and the
 `one_call_baseline`. Restrict a smoke run with, for example,
 `--variants lean_loop claim_check --limit 2`. Use `--timeout 600` on slower CPU
 machines. Key-claim labels are loaded from `eval/key_claims.json` and must be marked
@@ -143,6 +169,20 @@ fallible local grounding/clarity assessment. It does not influence notes.
 Evaluation emits per-task notes/traces/statistics, `results.json`, and `summary.json`.
 Use a new output directory each time. See [the M2 report](docs/M2_REPORT.md) for
 results, sample provenance, limitations, and three annotated failure traces.
+
+With the original recording on the frozen sample's timeline, compare the M3
+winner with its multimodal variant using the same transcript, tasks, and notes
+model:
+
+```bash
+uv run lecture-notes eval --video /path/to/original-lecture.mp4 \
+  --output runs/eval-vision --limit 2
+```
+
+With `--video`, the default variants are `m2_loop` and `m2_loop_vision`.
+Remove `--limit 2` for all 20 tasks. The optional judge uses the transcript and
+the vision model's extracted observations for the multimodal variant, so its
+score does not independently verify image recognition.
 
 **First measured results (20 section tasks):** agent finished 19/20; the
 structure-and-coverage success proxy passed 19/20 versus baseline 15/20.
@@ -174,7 +214,7 @@ voiceover and exact commands for showing two variants on the same task live.
 | Act → reason → write → observe/revise | Model-selected `read_transcript`, `search_transcript`, `save_notes`, `finish`; draft feedback can trigger another read or revision. |
 | Short-term memory and scratchpad | Visible conversation history, tool observations, current Markdown draft. No hidden chain-of-thought is requested or logged. |
 | Long-term course knowledge base | Deferred; saved transcript/notes artifacts are not an automatic retrieval system. |
-| Audio/video synchronization | Timestamped audio segments/citations only. Visual-only information remains a known limitation. |
+| Audio/video synchronization | The optional multimodal variant adds timestamped observations from sampled frames alongside timestamped ASR. |
 | Speaker mapping, PDFs, web research | Deferred rather than superficially implemented. No diarization or web tools. |
 
 Safety/recovery: tools have fixed capabilities, bounded observations, interval and
