@@ -33,6 +33,21 @@ def normalize(text):
     return re.sub(r"[^\w]+", " ", text).strip()
 
 
+def unload_ollama_model(model):
+    """Clear a completed vision runner so task-local GPU state cannot leak."""
+    executable = shutil.which("ollama")
+    if not executable:
+        return {"stopped": False, "error": "ollama executable is not on PATH"}
+    try:
+        result = subprocess.run([executable, "stop", model.model], capture_output=True,
+                                text=True, timeout=120)
+        clean = lambda value: re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value or "").strip()
+        return {"stopped": result.returncode == 0, "exit_code": result.returncode,
+                "stdout": clean(result.stdout), "stderr": clean(result.stderr)}
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {"stopped": False, "error": str(exc)}
+
+
 def coverage(markdown, concepts):
     normalized = " " + normalize(markdown) + " "
     hits = []
@@ -208,8 +223,24 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
                             raise ValueError(f"Existing interrupted artifact: {target}")
                         shutil.move(str(path), target)
             visual_inputs = {"video": video, "vision_model": vision_model} if variant == VISION_VARIANT else {}
-            stats = run(transcript, task["task"], notes_path, model,
-                        task["start"], task["end"], max_steps=10, variant=variant, **visual_inputs)
+            run_error = None
+            try:
+                stats = run(transcript, task["task"], notes_path, model,
+                            task["start"], task["end"], max_steps=10, variant=variant, **visual_inputs)
+            except Exception as exc:
+                # Keep a failed task in the frozen run, preserve its trace/stats,
+                # and continue to the remaining tasks without changing inputs.
+                run_error = f"{type(exc).__name__}: {exc}"
+                stats_path = notes_path.with_suffix(".stats.json")
+                if stats_path.exists():
+                    stats = json.loads(stats_path.read_text(encoding="utf-8"))
+                else:
+                    stats = {"variant": variant, "status": "evaluation_error",
+                             "model_calls": 0, "tool_calls": 0, "steps": 0,
+                             "api_cost_usd": 0, "latency_s": 0,
+                             "has_draft": False, "prompt_tokens": 0,
+                             "output_tokens": 0, "tokens": 0}
+                stats["task_error"] = run_error
             markdown = notes_path.read_text(encoding="utf-8") if notes_path.exists() else ""
             decisions = []
             observations = []
@@ -223,6 +254,17 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
                         observations.append(row)
                     elif row["event"] == "visual_evidence":
                         visual_text = row["text"]
+            if run_error and variant == VISION_VARIANT:
+                # Partial vision traces still report all sampled frames and
+                # attempted vision calls when the model fails mid-task.
+                with notes_path.with_suffix(".trace.jsonl").open(encoding="utf-8") as trace_file:
+                    trace_rows = [json.loads(line) for line in trace_file]
+                frame_row = next((row for row in trace_rows if row["event"] == "visual_frames"), None)
+                stats.setdefault("visual_frames", len(frame_row.get("timestamps", [])) if frame_row else 0)
+                stats.setdefault("vision_model_calls", sum(
+                    row.get("event") == "model_request" and str(row.get("step", "")).startswith("vision:")
+                    for row in trace_rows))
+                stats.setdefault("vision_latency_s", stats.get("latency_s", 0))
             source_reads = sum(row.get("action") in ("read_transcript", "search_transcript")
                                and "error" not in row["result"] for row in observations)
             result = {"id": task["id"], "mode": "baseline" if variant == "one_call_baseline" else "agent",
@@ -232,6 +274,8 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
                       "trajectory": {"decisions": len(decisions), "source_reads": source_reads,
                                      "tool_errors": sum("error" in row["result"] for row in observations),
                                      "finish_after_source": stats["status"] == "finished" and source_reads > 0}}
+            if run_error:
+                result["error"] = run_error
             result["task_success_proxy"] = (stats["status"] == "finished"
                 and not result["structure"]["issues"] and (result["concept_coverage"] or 0) >= 0.75)
             quality_pass = (result["key_claim_score"] == 1 if result["key_claim_score"] is not None
@@ -244,6 +288,10 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
                 result["judge"] = judge_notes(model, transcript, task, markdown,
                                                notes_path.with_suffix(".judge.trace.jsonl"), variant, visual_text)
                 result["judge_latency_s"] = round(time.monotonic() - began, 3)
+            if variant == VISION_VARIANT:
+                # Ollama 0.40.x can retain a bad multimodal runner state after
+                # a completed task; use the same model afresh for the next one.
+                result["vision_runner_unload"] = unload_ollama_model(vision_model)
             results.append(result)
             (output / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
     summary = {"sample_sha256": fingerprint(sample), "transcript_sha256": fingerprint(transcript),
@@ -259,6 +307,9 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
     for variant in variants:
         rows = [r for r in results if r["variant"] == variant]
         variant_summary = {"finished": sum(r["status"] == "finished" for r in rows),
+                         "failed": sum(r["status"] != "finished" for r in rows),
+                         "failures": [{"id": r["id"], "status": r["status"], "error": r.get("error")}
+                                      for r in rows if r["status"] != "finished"],
                          "structure_pass": sum(not r["structure"]["issues"] for r in rows),
                          "task_success_proxy": sum(r["task_success_proxy"] for r in rows),
                          "m3_success_proxy": sum(r["m3_success_proxy"] for r in rows)}
@@ -268,7 +319,8 @@ def evaluate(sample, output, model, limit=None, judge=False, resume=False,
             variant_summary["mean_" + key] = statistics.mean(values) if values else None
         if variant == VISION_VARIANT:
             for key in ("visual_frames", "vision_model_calls", "vision_latency_s"):
-                variant_summary["mean_" + key] = statistics.mean(r[key] for r in rows)
+                values = [r[key] for r in rows if r.get(key) is not None]
+                variant_summary["mean_" + key] = statistics.mean(values) if values else None
         values = [r["judge"]["faithfulness_proxy"] for r in rows
                   if r.get("judge", {}).get("faithfulness_proxy") is not None]
         variant_summary["mean_faithfulness_proxy"] = statistics.mean(values) if values else None

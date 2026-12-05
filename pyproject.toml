@@ -7,7 +7,7 @@ name = "local-lecture-notes"
 version = "0.1.0"
 description = "A small, traced local-model agent for grounded lecture notes"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["Pillow==13.0.0"]
 
 [project.optional-dependencies]
 audio = ["faster-whisper==1.2.1", "av==16.0.1", "yt-dlp==2026.10.21"]

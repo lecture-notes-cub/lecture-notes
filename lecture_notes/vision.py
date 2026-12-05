@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from PIL import Image, JpegImagePlugin
+
 from .model import ModelError
 from .transcript import render, timestamp
 
@@ -14,6 +16,7 @@ DEFAULT_VISION_MODEL = "qwen2.5vl:3b"
 FRAME_INTERVAL = 5
 BATCH_SIZE = 4
 MAX_OBSERVATION_LENGTH = 150
+JPEG_NORMALIZATION_QUALITY = 85
 
 VISION_PROMPT = """Inspect the attached lecture frames in their listed order. Extract
 legible technical details from a desk, notebook, board, or screen: definitions,
@@ -44,6 +47,22 @@ def _sample_frames(video, start, end, directory):
         raise ValueError(f"No video frames decoded in the interval {start} to {end} seconds.")
     if len(times) != len(images):
         raise ValueError("FFmpeg did not report a timestamp for every extracted frame.")
+    # Normalize JPEG byte streams before GPU vision inference. Some valid JPEGs
+    # trigger an Ollama/Qwen2.5VL CUDA decoder failure; quality 85 passed the
+    # frozen t01 batches while preserving frame times and dimensions.
+    for image in images:
+        normalized = image.with_name(image.stem + ".normalized.jpg")
+        with Image.open(image) as frame:
+            subsampling = JpegImagePlugin.get_sampling(frame)
+            frame.convert("RGB").save(
+                normalized,
+                format="JPEG",
+                quality=JPEG_NORMALIZATION_QUALITY,
+                subsampling=subsampling,
+                optimize=False,
+                progressive=False,
+            )
+        normalized.replace(image)
     return [(start + float(offset), image) for offset, image in zip(times, images, strict=True)]
 
 
